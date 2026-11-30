@@ -11,7 +11,7 @@ test('calendar publishes reviewed occurrences through the installed Astro loader
   const race = (name) => join(dir, 'src/content/races', name);
   try {
     build(dir);
-    assert.match(await output(), /No verified upcoming paddle races/);
+    assert.match(await output(), /No verified upcoming dated races/);
     await populate(dir);
     build(dir);
     const html = await output(),

@@ -6,6 +6,8 @@ import { calendar, localDay, displayDate } from '../../lib/races';
 import * as styles from '../../styles/site';
 const at = new Date(process.env.CALENDAR_BUILD_AT ?? Date.now());
 const asOf = localDay(at, 'America/Los_Angeles');
+const seattleMonth = Number(asOf.slice(5, 7));
+const ballardInSeason = seattleMonth >= 10 || seattleMonth <= 4;
 const { upcoming, postponed, past } = calendar(
   await getCollection('races'),
   at,
@@ -26,7 +28,7 @@ const { upcoming, postponed, past } = calendar(
     {upcoming.length ? (
       <RaceList records={upcoming} />
     ) : (
-      <p>No verified upcoming paddle races are listed.</p>
+      <p>No verified upcoming dated races are listed.</p>
     )}
     {postponed.length > 0 && (
       <>
@@ -34,6 +36,25 @@ const { upcoming, postponed, past } = calendar(
         <RaceList records={postponed} grouped={false} />
       </>
     )}
+    <section aria-labelledby="recurring-local-races">
+      <h2 id="recurring-local-races">Recurring local races</h2>
+      <h3 id="ballard-sunday-5k">
+        <a href="#ballard-sunday-5k">Ballard Sunday 5K “fake race”</a>
+      </h3>
+      <p>
+        <strong>{ballardInSeason ? 'In season' : 'Back in October'}</strong> ·
+        Sundays, October through April · Seattle
+      </p>
+      <p>
+        Park at the 14th Ave boat ramp around{' '}
+        <time datetime="08:00">8:00 a.m.</time> to set up and warm up on the
+        water. The race starts at <time datetime="08:30">8:30 a.m.</time> under
+        the Ballard Bridge.
+      </p>
+      <p>
+        Paddle to the Fremont Bridge and back for 5 km, then meet for donuts.
+      </p>
+    </section>
     {past.length > 0 && (
       <>
         <h2>Past races</h2>
