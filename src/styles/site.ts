@@ -166,11 +166,3 @@ export const carouselControls = css({
   },
 });
 export const srOnly = css({ srOnly: true });
-
-export const raceList = css({
-  display: 'grid',
-  gap: '6',
-  my: '4',
-  '& > li': { borderTopWidth: '1px', borderColor: 'border', pt: '3' },
-  '& h4': { fontWeight: '700', fontSize: 'displaySm' },
-});

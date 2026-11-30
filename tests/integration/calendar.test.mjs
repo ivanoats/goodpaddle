@@ -17,6 +17,14 @@ test('calendar publishes reviewed occurrences through the installed Astro loader
     const html = await output(),
       document = load(html);
     assert.equal(document('h1').length, 1);
+    const graph = JSON.parse(
+      document('script[type="application/ld+json"]').text(),
+    );
+    assert.equal(graph['@graph'].length, 5);
+    const feed = await readFile(join(dir, 'dist/races/calendar.ics'), 'utf8');
+    assert.match(feed, /UID:bay@goodpaddle.com/);
+    assert.doesNotMatch(feed, /Unpublished fixture/);
+    assert.equal(document('a[download]').attr('href'), '/races/calendar.ics');
     assert.equal(document('nav a[href="/races/"]').length, 1);
     assert.equal(
       document('link[rel=canonical]').attr('href'),

@@ -55,6 +55,7 @@ test.describe('static reading', () => {
     await page.keyboard.press('Enter');
     await expect(page.getByRole('main')).toBeFocused();
     await expect(page.locator('#cancelled strong')).toHaveText('Cancelled');
+    await page.locator('#bay summary').click();
     const url = 'https://example.org/schedule?edition=2027';
     await page.route(url, (route) =>
       route.fulfill({
