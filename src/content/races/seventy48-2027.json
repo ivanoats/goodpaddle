@@ -1,0 +1,55 @@
+{
+  "name": "SEVENTY48",
+  "edition": "2027",
+  "organizer": {
+    "name": "Northwest Maritime",
+    "url": "https://seventy48.com/"
+  },
+  "locality": "Tacoma to Port Townsend, WA",
+  "venue": "Foss Waterway Seaport, Thea Foss Waterway",
+  "timeZone": "America/Los_Angeles",
+  "start": "2027-05-28",
+  "status": "scheduled",
+  "end": "2027-05-30",
+  "startTime": "19:00",
+  "divisions": [
+    {
+      "name": "Standing Up",
+      "distances": [
+        {
+          "value": 70,
+          "unit": "mi"
+        }
+      ]
+    }
+  ],
+  "registration": {
+    "url": "https://seventy48.com/race-application/"
+  },
+  "editorialState": "approved",
+  "discovered": "2026-11-30",
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "url": "https://seventy48.com/race-explained/",
+      "role": "organizer",
+      "edition": "2027",
+      "checked": "2026-11-30",
+      "facts": ["date", "place", "race", "sup", "courses"]
+    },
+    {
+      "url": "https://seventy48.com/racer-packet/",
+      "role": "organizer",
+      "edition": "2027",
+      "checked": "2026-11-30",
+      "facts": ["sup", "courses", "race"]
+    },
+    {
+      "url": "https://seventy48.com/race-application/",
+      "role": "registration",
+      "edition": "2027",
+      "checked": "2026-11-30",
+      "facts": ["entry"]
+    }
+  ]
+}

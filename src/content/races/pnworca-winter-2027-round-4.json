@@ -1,0 +1,34 @@
+{
+  "name": "PNWORCA Winter Series #4",
+  "edition": "2027",
+  "organizer": {
+    "name": "Bellingham Bay Outrigger Paddlers",
+    "url": "https://www.bbop.us/race4"
+  },
+  "locality": "Bellingham, WA",
+  "venue": "Marine Park, Bellingham Bay",
+  "timeZone": "America/Los_Angeles",
+  "start": "2027-02-13",
+  "status": "scheduled",
+  "seriesId": "pnworca-winter-series",
+  "round": "4",
+  "editorialState": "approved",
+  "discovered": "2026-11-25",
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "url": "https://www.bbop.us/race4",
+      "role": "host",
+      "edition": "2027",
+      "checked": "2026-11-30",
+      "facts": ["race", "date"]
+    },
+    {
+      "url": "https://www.bbop.us/s-projects-side-by-side",
+      "role": "host",
+      "edition": "2027",
+      "checked": "2026-11-30",
+      "facts": ["race", "place", "sup"]
+    }
+  ]
+}
