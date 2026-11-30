@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import RaceList from '../../components/RaceList.astro';
+import { calendar, localDay, displayDate } from '../../lib/races';
+import * as styles from '../../styles/site';
+const at = new Date(process.env.CALENDAR_BUILD_AT ?? Date.now());
+const asOf = localDay(at, 'America/Los_Angeles');
+const { upcoming, postponed, past } = calendar(
+  await getCollection('races'),
+  at,
+);
+---
+
+<Site
+  title="Pacific Northwest SUP race calendar"
+  description="Stand-up paddleboard races around Puget Sound, Bellingham, Vancouver, BC, and Portland, Oregon."
+>
+  <article class={styles.prose}>
+    <h1 class={styles.title}>Pacific Northwest SUP race calendar</h1>
+    <p>
+      Calendar as of <time datetime={asOf}>{displayDate(asOf)}</time>.
+    </p>
+    <h2>Upcoming races</h2>
+    {upcoming.length ? (
+      <RaceList records={upcoming} />
+    ) : (
+      <p>No verified upcoming SUP races are listed.</p>
+    )}
+    {postponed.length > 0 && (
+      <>
+        <h2>Postponed races</h2>
+        <RaceList records={postponed} grouped={false} />
+      </>
+    )}
+    {past.length > 0 && (
+      <>
+        <h2>Past races</h2>
+        <RaceList records={past} past />
+      </>
+    )}
+  </article>
+</Site>

@@ -1,49 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  mkdtemp,
-  mkdir,
-  cp,
-  symlink,
-  writeFile,
-  readFile,
-  rm,
-  access,
-} from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { mkdir, writeFile, readFile, rm, access } from 'node:fs/promises';
+import { join } from 'node:path';
+import { build as buildSite, createSite } from '../fixtures/calendar-site.mjs';
 
 test('Markdown publishes pages and posts, excludes drafts, and rejects invalid content', async () => {
-  const fixture = await mkdtemp(join(tmpdir(), 'goodpaddle-content-'));
-  const build = () =>
-    execFileSync(
-      process.execPath,
-      [resolve('node_modules/astro/bin/astro.mjs'), 'build'],
-      {
-        cwd: fixture,
-        env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' },
-        stdio: 'pipe',
-      },
-    );
+  const fixture = await createSite();
+  const build = () => buildSite(fixture);
   try {
-    for (const path of [
-      'src',
-      'public',
-      'styled-system',
-      'package.json',
-      'astro.config.mjs',
-      'tsconfig.json',
-      'panda.config.ts',
-      'postcss.config.cjs',
-    ]) {
-      await cp(resolve(path), join(fixture, path), { recursive: true });
-    }
-    await symlink(
-      resolve('node_modules'),
-      join(fixture, 'node_modules'),
-      'dir',
-    );
     // Own every fixture: publishing real site content must not invalidate this test.
     await rm(join(fixture, 'src/content'), { recursive: true });
     await mkdir(join(fixture, 'src/content/pages'), { recursive: true });
