@@ -33,7 +33,7 @@ describe('publication contract', () => {
     { timeZone: 'Seattle' },
     { start: undefined },
     { registration: { opens: '2027-03-12', closes: '2027-03-01' } },
-    { sources: [{ ...sample.sources[0], url: 'javascript:alert(1)' }] },
+    { sources: [{ ...sample.sources[0], url: 'ftp://example.org/notice' }] },
     { sources: [] },
     { sources: [{ ...sample.sources[0], edition: '2026' }] },
     { sources: [{ ...sample.sources[0], role: 'listing' }] },
@@ -110,15 +110,15 @@ describe('calendar dates', () => {
         ['2026-03-08', '2026-03-09T07:00:00Z'],
         ['2025-11-02', '2025-11-03T08:00:00Z'],
       ]) {
-        const r = record('weekend', {
-          start: last.slice(0, 8) + '01',
+        const weekend = record('weekend', {
+          start: `${last.slice(0, 8)}01`,
           end: last,
           timeZone,
         });
         expect(
-          calendar([r], new Date(Date.parse(midnight) - 1)).upcoming,
-        ).toEqual([r]);
-        expect(calendar([r], new Date(midnight)).past).toEqual([r]);
+          calendar([weekend], new Date(Date.parse(midnight) - 1)).upcoming,
+        ).toEqual([weekend]);
+        expect(calendar([weekend], new Date(midnight)).past).toEqual([weekend]);
       }
     },
   );

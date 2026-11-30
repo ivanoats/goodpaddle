@@ -15,22 +15,22 @@ test('calendar publishes reviewed occurrences through the installed Astro loader
     await populate(dir);
     build(dir);
     const html = await output(),
-      $ = load(html);
-    assert.equal($('h1').length, 1);
-    assert.equal($('nav a[href="/races/"]').length, 1);
+      document = load(html);
+    assert.equal(document('h1').length, 1);
+    assert.equal(document('nav a[href="/races/"]').length, 1);
     assert.equal(
-      $('link[rel=canonical]').attr('href'),
+      document('link[rel=canonical]').attr('href'),
       'https://www.goodpaddle.com/races/',
     );
     assert.deepEqual(
-      $('main li[id]')
+      document('main li[id]')
         .map((_, e) => e.attribs.id)
         .get(),
       ['bay', 'cancelled', 'postponed', 'past'],
     );
-    assert.match($('#postponed').text(), /Previously announced/);
-    assert.match($('#bay').text(), /Closing date not announced/);
-    assert.equal($('a[href="https://example.org/entry"]').length, 1);
+    assert.match(document('#postponed').text(), /Previously announced/);
+    assert.match(document('#bay').text(), /Closing date not announced/);
+    assert.equal(document('a[href="https://example.org/entry"]').length, 1);
     assert.doesNotMatch(html, /Unpublished fixture/);
     const sitemap = await readFile(join(dir, 'dist/sitemap-0.xml'), 'utf8');
     assert.equal(sitemap.match(/\/races\//g)?.length, 1);

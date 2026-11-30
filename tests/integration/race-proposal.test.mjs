@@ -43,7 +43,7 @@ test('rehearse data-only review against exact revisions and competing proposals'
     await writeFile(join(cwd, path), original);
     const collection = join(cwd, 'src/content/races');
     const observation = join(cwd, 'bay.json');
-    const observe = async (data) =>
+    const observe = (data) =>
       writeFile(
         observation,
         JSON.stringify({ ...JSON.parse(original), ...data }),
@@ -75,7 +75,7 @@ test('rehearse data-only review against exact revisions and competing proposals'
     assert.deepEqual(check(approved, approved), [path]);
     await writeFile(join(cwd, path), original);
     assert.equal(git('status', '--porcelain'), '');
-    const update = async (start) =>
+    const update = (start) =>
       writeFile(
         join(cwd, path),
         JSON.stringify({ ...JSON.parse(original), start }),

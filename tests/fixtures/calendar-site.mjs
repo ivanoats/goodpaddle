@@ -14,7 +14,7 @@ import { pathToFileURL } from 'node:url';
 
 export async function createSite() {
   const dir = await mkdtemp(join(tmpdir(), 'goodpaddle-calendar-'));
-  for (const path of [
+  const fixtureFiles = [
     'src',
     'public',
     'styled-system',
@@ -22,8 +22,12 @@ export async function createSite() {
     'tsconfig.json',
     'panda.config.ts',
     'postcss.config.cjs',
-  ])
-    await cp(resolve(path), join(dir, path), { recursive: true });
+  ];
+  await Promise.all(
+    fixtureFiles.map((path) =>
+      cp(resolve(path), join(dir, path), { recursive: true }),
+    ),
+  );
   await cp(resolve('astro.config.mjs'), join(dir, 'site.config.mjs'));
   // Astro and Vite normally cache under node_modules, which these sites share.
   await writeFile(
@@ -74,11 +78,14 @@ export async function populate(dir) {
     past: { name: 'Past fixture', start: '2027-03-13' },
     pending: { name: 'Unpublished fixture', editorialState: 'pending' },
   };
-  for (const [id, overrides] of Object.entries(changes))
-    await writeFile(
-      join(dir, 'src/content/races', id + '.json'),
-      JSON.stringify({ ...base, ...overrides, aliases: [] }),
-    );
+  await Promise.all(
+    Object.entries(changes).map(([id, overrides]) =>
+      writeFile(
+        join(dir, 'src/content/races', `${id}.json`),
+        JSON.stringify({ ...base, ...overrides, aliases: [] }),
+      ),
+    ),
+  );
 }
 
 // Playwright serves only this temporary site's output on its fixture port.

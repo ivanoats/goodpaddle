@@ -92,28 +92,35 @@ export const raceSchema = z
     if (r.startTime && !r.start) issue('A start time needs a date');
     if (r.status !== 'scheduled' && !r.changeNote)
       issue('Provide a sourced change note');
+  })
+  .superRefine((r, ctx) => {
     if (
       r.registration?.opens &&
       r.registration.closes &&
       r.registration.closes < r.registration.opens
     )
-      issue('Registration closes before it opens');
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Registration closes before it opens',
+      });
+  })
+  .superRefine((r, ctx) => {
+    const issue = (message: string) =>
+      ctx.addIssue({ code: 'custom', message });
     if (r.editorialState !== 'approved') return;
     const authoritative = r.sources.filter(
       (s) => s.edition === r.edition && s.role !== 'listing',
     );
     const facts = new Set(authoritative.flatMap((s) => s.facts));
-    for (const fact of requiredFacts)
+    const needed: z.infer<typeof source>['facts'] = [...requiredFacts];
+    if (r.divisions.length) needed.push('courses');
+    if (r.registration) needed.push('entry');
+    if (r.announced) needed.push('announcement');
+    if (r.changeNote || r.previousStart) needed.push('change');
+    for (const fact of needed) {
       if (!facts.has(fact))
         issue(`Missing edition-specific evidence for ${fact}`);
-    if (r.divisions.length && !facts.has('courses'))
-      issue('Missing course evidence');
-    if (r.registration && !facts.has('entry'))
-      issue('Missing registration evidence');
-    if (r.announced && !facts.has('announcement'))
-      issue('Missing announcement evidence');
-    if ((r.changeNote || r.previousStart) && !facts.has('change'))
-      issue('Missing change evidence');
+    }
     if (
       r.status === 'cancelled' &&
       !authoritative.some(
@@ -146,12 +153,13 @@ export function validateOccurrences(records: Occurrence[]) {
 }
 
 export function normalizedSource(value: string) {
-  const u = new URL(value);
-  u.hash = '';
-  for (const key of [...u.searchParams.keys()])
-    if (/^(utm_|fbclid$|gclid$)/i.test(key)) u.searchParams.delete(key);
-  u.searchParams.sort();
-  return u.href;
+  const sourceUrl = new URL(value);
+  sourceUrl.hash = '';
+  // Deleting keys during live iteration can skip adjacent tracking parameters.
+  for (const key of new URLSearchParams(sourceUrl.search).keys())
+    if (/^(utm_|fbclid$|gclid$)/i.test(key)) sourceUrl.searchParams.delete(key);
+  sourceUrl.searchParams.sort();
+  return sourceUrl.href;
 }
 
 // A similar name or shared series website alone never establishes identity.
@@ -168,15 +176,19 @@ export function matchOccurrence(candidate: Occurrence, records: Occurrence[]) {
       .toLowerCase()
       .replace(/[^\p{L}\p{N}]+/gu, ' ')
       .trim();
-  const c = candidate.data;
-  const urls = new Set(c.sources.map((s) => normalizedSource(s.url)));
+  const incoming = candidate.data;
+  const urls = new Set(incoming.sources.map((s) => normalizedSource(s.url)));
   const possible = records.filter(
     ({ data: r }) =>
-      normalize(r.edition) === normalize(c.edition) &&
-      !(r.round && c.round && normalize(r.round) !== normalize(c.round)) &&
-      normalize(r.organizer.name) === normalize(c.organizer.name) &&
-      normalize(r.locality) === normalize(c.locality) &&
-      (normalize(r.name) === normalize(c.name) ||
+      normalize(r.edition) === normalize(incoming.edition) &&
+      !(
+        r.round &&
+        incoming.round &&
+        normalize(r.round) !== normalize(incoming.round)
+      ) &&
+      normalize(r.organizer.name) === normalize(incoming.organizer.name) &&
+      normalize(r.locality) === normalize(incoming.locality) &&
+      (normalize(r.name) === normalize(incoming.name) ||
         r.sources.some((s) => urls.has(normalizedSource(s.url)))),
   );
   return exact.length || possible.length
@@ -198,7 +210,12 @@ export function displayDate(value: string, monthOnly = false) {
     year: 'numeric',
     month: 'long',
     day: monthOnly ? undefined : 'numeric',
-  }).format(new Date(value + 'T12:00:00Z'));
+  }).format(new Date(`${value}T12:00:00Z`));
+}
+function announcedStart(race: Race) {
+  const date = race.start ?? race.previousStart;
+  if (!date) throw new Error(`Missing announced date for ${race.name}`);
+  return date;
 }
 export function calendar(records: Occurrence[], at: Date) {
   validateOccurrences(records);
@@ -206,19 +223,19 @@ export function calendar(records: Occurrence[], at: Date) {
     postponed: Occurrence[] = [],
     past: Occurrence[] = [];
   for (const record of records) {
-    const r = record.data;
-    if (r.editorialState !== 'approved') continue;
-    if (r.status === 'postponed') postponed.push(record);
-    else if ((r.end ?? r.start!) < localDay(at, r.timeZone)) past.push(record);
+    const race = record.data;
+    if (race.editorialState !== 'approved') continue;
+    if (race.status === 'postponed') postponed.push(record);
+    else if ((race.end ?? announcedStart(race)) < localDay(at, race.timeZone))
+      past.push(record);
     else upcoming.push(record);
   }
   const sorted = (items: Occurrence[], direction: number) =>
-    items.sort(
+    items.toSorted(
       (a, b) =>
         direction *
-          (a.data.start ?? a.data.previousStart!).localeCompare(
-            b.data.start ?? b.data.previousStart!,
-          ) || a.id.localeCompare(b.id),
+          announcedStart(a.data).localeCompare(announcedStart(b.data)) ||
+        a.id.localeCompare(b.id),
     );
   return {
     upcoming: sorted(upcoming, 1),

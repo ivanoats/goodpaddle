@@ -9,15 +9,16 @@ export function checkRaceProposal({
   reviewed,
   competing = [],
 }) {
-  const git = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8' });
+  const git = (...args) =>
+    execFileSync('/usr/bin/git', args, { cwd, encoding: 'utf8' });
   const commit = (ref) =>
-    git('rev-parse', '--verify', '--end-of-options', ref + '^{commit}').trim();
+    git('rev-parse', '--verify', '--end-of-options', `${ref}^{commit}`).trim();
   const baseId = commit(base);
   const headId = commit(head);
   if (headId !== commit(reviewed))
     throw new Error('Review the latest revision');
   const changes = (tip) =>
-    git('diff', '--no-renames', '--name-only', '-z', baseId + '...' + tip, '--')
+    git('diff', '--no-renames', '--name-only', '-z', `${baseId}...${tip}`, '--')
       .split('\0')
       .filter(Boolean);
   const paths = changes(headId);
