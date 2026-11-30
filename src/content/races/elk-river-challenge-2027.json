@@ -1,0 +1,53 @@
+{
+  "name": "Elk River Challenge",
+  "edition": "2027",
+  "organizer": {
+    "name": "Sound Rowers",
+    "url": "https://www.soundrowers.org/race-schedule/elk-river/"
+  },
+  "locality": "Aberdeen, WA",
+  "venue": "Brady’s Oysters, Elk River estuary",
+  "timeZone": "America/Los_Angeles",
+  "start": "2027-07-31",
+  "status": "scheduled",
+  "divisions": [
+    {
+      "name": "Short course",
+      "distances": [
+        {
+          "value": 3,
+          "unit": "mi"
+        }
+      ]
+    },
+    {
+      "name": "Long course",
+      "distances": [
+        {
+          "value": 7,
+          "minimum": true,
+          "unit": "mi"
+        }
+      ]
+    }
+  ],
+  "editorialState": "approved",
+  "discovered": "2026-11-30",
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "url": "https://www.soundrowers.org/race-schedule/elk-river/",
+      "role": "organizer",
+      "edition": "2027",
+      "checked": "2026-11-30",
+      "facts": ["race", "date", "place", "courses"]
+    },
+    {
+      "url": "https://www.soundrowers.org/boat-classes/",
+      "role": "organizer",
+      "edition": "2027",
+      "checked": "2026-11-30",
+      "facts": ["sup", "kayak", "oc1", "oc2"]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "Rat Island Regatta",
+  "edition": "2027",
+  "organizer": {
+    "name": "Sound Rowers",
+    "url": "https://www.soundrowers.org/race-schedule/rat-island/"
+  },
+  "locality": "Port Townsend, WA",
+  "venue": "Fort Worden",
+  "timeZone": "America/Los_Angeles",
+  "start": "2027-06-26",
+  "status": "scheduled",
+  "startTime": "10:00",
+  "divisions": [
+    {
+      "name": "Short course",
+      "distances": [
+        {
+          "value": 2.5,
+          "unit": "nmi"
+        }
+      ]
+    },
+    {
+      "name": "Long course",
+      "distances": [
+        {
+          "value": 6.8,
+          "unit": "nmi"
+        }
+      ]
+    }
+  ],
+  "registration": {
+    "closes": "2027-06-25"
+  },
+  "editorialState": "approved",
+  "discovered": "2026-11-30",
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "url": "https://www.soundrowers.org/race-schedule/rat-island/",
+      "role": "organizer",
+      "edition": "2027",
+      "checked": "2026-11-30",
+      "facts": ["race", "date", "place", "courses", "entry"]
+    },
+    {
+      "url": "https://www.soundrowers.org/boat-classes/",
+      "role": "organizer",
+      "edition": "2027",
+      "checked": "2026-11-30",
+      "facts": ["sup", "kayak", "oc1", "oc2"]
+    }
+  ]
+}

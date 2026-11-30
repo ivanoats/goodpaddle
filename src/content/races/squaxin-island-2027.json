@@ -1,0 +1,52 @@
+{
+  "name": "Squaxin Island",
+  "edition": "2027",
+  "organizer": {
+    "name": "Sound Rowers",
+    "url": "https://www.soundrowers.org/squaxin-island/"
+  },
+  "locality": "Olympia, WA",
+  "venue": "Boston Harbor Marina",
+  "timeZone": "America/Los_Angeles",
+  "start": "2027-04-03",
+  "status": "scheduled",
+  "divisions": [
+    {
+      "name": "Hope Island short course (11 a.m.)",
+      "distances": [
+        {
+          "value": 8,
+          "unit": "mi"
+        }
+      ]
+    },
+    {
+      "name": "Squaxin Island main course (10 a.m. early start or 11 a.m.)",
+      "distances": [
+        {
+          "value": 13,
+          "unit": "mi"
+        }
+      ]
+    }
+  ],
+  "editorialState": "approved",
+  "discovered": "2026-11-30",
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "url": "https://www.soundrowers.org/squaxin-island/",
+      "role": "organizer",
+      "edition": "2027",
+      "checked": "2026-11-30",
+      "facts": ["race", "date", "place", "courses"]
+    },
+    {
+      "url": "https://www.soundrowers.org/boat-classes/",
+      "role": "organizer",
+      "edition": "2027",
+      "checked": "2026-11-30",
+      "facts": ["sup", "kayak", "oc1", "oc2"]
+    }
+  ]
+}

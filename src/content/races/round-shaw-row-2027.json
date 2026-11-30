@@ -1,0 +1,44 @@
+{
+  "name": "Round Shaw Row",
+  "edition": "2027",
+  "organizer": {
+    "name": "Sound Rowers",
+    "url": "https://www.soundrowers.org/race-schedule/round-shaw-row/"
+  },
+  "locality": "Shaw Island, WA",
+  "venue": "Indian Cove",
+  "timeZone": "America/Los_Angeles",
+  "start": "2027-08-07",
+  "status": "scheduled",
+  "startTime": "10:00",
+  "divisions": [
+    {
+      "name": "Island circuit",
+      "distances": [
+        {
+          "value": 14,
+          "unit": "mi"
+        }
+      ]
+    }
+  ],
+  "editorialState": "approved",
+  "discovered": "2026-11-30",
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "url": "https://www.soundrowers.org/race-schedule/round-shaw-row/",
+      "role": "organizer",
+      "edition": "2027",
+      "checked": "2026-11-30",
+      "facts": ["race", "date", "place", "courses"]
+    },
+    {
+      "url": "https://www.soundrowers.org/boat-classes/",
+      "role": "organizer",
+      "edition": "2027",
+      "checked": "2026-11-30",
+      "facts": ["sup", "kayak", "oc1", "oc2"]
+    }
+  ]
+}
