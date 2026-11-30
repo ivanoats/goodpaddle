@@ -195,5 +195,5 @@ export function calendarFeed(records: Occurrence[], base: URL, at: Date) {
       `FREQ=YEARLY;BYMONTH=${ballard.months.join(',')};BYDAY=SU`,
     ),
   );
-  return feed.toString() + '\r\n';
+  return `${feed.toString()}\r\n`;
 }

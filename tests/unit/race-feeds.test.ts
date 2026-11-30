@@ -12,8 +12,11 @@ const race = (changes: Partial<Race> = {}) => ({
 });
 const parse = (changes: Partial<Race> = {}) =>
   new ICAL.Component(ICAL.parse(calendarFeed([race(changes)], origin, at)));
-const event = (changes: Partial<Race> = {}) =>
-  new ICAL.Event(parse(changes).getFirstSubcomponent('vevent')!);
+function event(changes: Partial<Race> = {}) {
+  const component = parse(changes).getFirstSubcomponent('vevent');
+  if (!component) throw new Error('Expected a race in the calendar feed');
+  return new ICAL.Event(component);
+}
 
 describe('calendar subscription', () => {
   it('refreshes a rescheduled then cancelled race under the same UID', () => {
@@ -95,7 +98,7 @@ describe('race structured data', () => {
     expect(graph).toHaveLength(2);
     expect(graph[0]).toMatchObject({
       '@type': 'Event',
-      '@id': origin.href + 'races/#bay',
+      '@id': new URL('/races/#bay', origin).href,
       startDate: '2027-03-14T08:30:00-07:00',
       eventStatus: 'https://schema.org/EventRescheduled',
       previousStartDate: '2027-03-01',
