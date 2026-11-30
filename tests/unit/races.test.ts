@@ -30,6 +30,16 @@ describe('publication contract', () => {
       );
     },
   );
+  it('rejects an approved race missing eligible craft evidence', () => {
+    const sources = sample.sources.map((source) => ({
+      ...source,
+      facts: source.facts.filter((fact) => fact !== 'sup'),
+    }));
+    const result = raceSchema.safeParse({ ...sample, sources });
+    expect(result.error?.issues.map((issue) => issue.message)).toEqual([
+      'Missing evidence for an eligible paddling craft',
+    ]);
+  });
   it('uses the flat lowercase filename as the only ID', () => {
     expect(raceId('bay-2027.json')).toBe('bay-2027');
     for (const file of ['a/bay-2027.json', 'A.json', 'a.md', 'main.json'])
