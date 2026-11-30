@@ -12,6 +12,10 @@ export const header = css({
   borderColor: 'border',
 });
 export const brand = css({
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '0.12em',
+  whiteSpace: 'nowrap',
   fontSize: 'displayMd',
   fontWeight: '700',
   textDecoration: 'none',
