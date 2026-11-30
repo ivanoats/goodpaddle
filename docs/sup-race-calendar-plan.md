@@ -1,6 +1,14 @@
 # Pacific Northwest SUP race calendar implementation plan
 
-**Status** Draft for review, November 25, 2026. The [proposed ADR](sup-race-calendar-adr.md) defines the publication contract. This branch delivers the decision and plan for Ivan's review. Each stage below describes future work.
+**Status** The static calendar and local editorial rehearsal are implemented. The [ADR](sup-race-calendar-adr.md) defines the publication contract. Editorial ownership, launch and the watch integration remain open decisions.
+
+## Run the calendar locally
+
+Run `npm run dev` and open `/races/`. Add each reviewed occurrence as a single JSON object in `src/content/races/<id>.json`. The [synthetic example](../tests/fixtures/races/example.json) shows the field names. Removing a withdrawn occurrence or changing its editorial state to `pending` removes its listing on the next build. Preserve the filename when correcting an occurrence.
+
+Run `npm run verify` to exercise empty and mixed calendars and the data-only review rehearsal. Set `CALENDAR_BUILD_AT` to an ISO timestamp with an offset to reproduce grouping at a particular instant. Production uses the build time by default.
+
+For a manual proposal, save the observation outside the collection using its proposed filename. Run `node scripts/review-race.mjs OBSERVATION.json [OPEN_PROPOSAL.json ...]` against the current base to identify a new race, unchanged rediscovery, update or ambiguous match. Use the existing ID for updates and reconcile any ambiguity before opening a PR. Record the exact reviewed commit. Run `node scripts/check-race-proposal.mjs BASE HEAD REVIEWED_SHA [OTHER_PROPOSAL_HEAD ...]` with local Git refs to check changed paths, stale approval and overlapping edits. Verify the actual reviewer and revision in the PR. On rediscovery, retain the existing first-discovery and last substantive verification dates. A routine source recheck stays in editorial notes unless it changes a published fact or its evidence.
 
 Launch coverage includes greater Seattle and Puget Sound, Bellingham, WA, Vancouver, BC, and Portland, OR.
 

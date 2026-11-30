@@ -9,7 +9,7 @@ export function contentPath(id: string, kind: 'page' | 'post'): string {
   }
   if (kind === 'post') return `/blog/${id}/`;
   if (
-    ['blog', '404', 'index', 'assets', 'images', '_astro'].includes(
+    ['races', 'blog', '404', 'index', 'assets', 'images', '_astro'].includes(
       id.split('/')[0],
     )
   ) {

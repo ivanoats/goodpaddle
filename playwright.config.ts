@@ -19,9 +19,16 @@ export default defineConfig({
         ]
       : []),
   ],
-  webServer: {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4321 --ignore-lock',
-    url: 'http://127.0.0.1:4321',
-    reuseExistingServer: !process.env.CI,
-  },
+  webServer: [
+    {
+      command: 'npm run preview -- --host 127.0.0.1 --port 4321 --ignore-lock',
+      url: 'http://127.0.0.1:4321',
+      reuseExistingServer: !process.env.CI,
+    },
+    {
+      command: 'node tests/fixtures/calendar-site.mjs',
+      url: 'http://127.0.0.1:4322/races/',
+      reuseExistingServer: false,
+    },
+  ],
 });

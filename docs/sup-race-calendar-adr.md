@@ -1,6 +1,6 @@
 # ADR 0001 — Publish a reviewed Pacific Northwest SUP race calendar
 
-**Status** Proposed for review, November 25, 2026. Implementation starts after Ivan accepts the decision. See the [implementation plan](sup-race-calendar-plan.md).
+**Status** Implemented locally, November 30, 2026. Editorial coverage and release timing remain open. See the [implementation plan](sup-race-calendar-plan.md).
 
 ## Context
 

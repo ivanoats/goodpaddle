@@ -1,0 +1,30 @@
+{
+  "name": "Fixture Bay Race",
+  "edition": "2027",
+  "organizer": {
+    "name": "Fixture Paddle Club",
+    "url": "https://example.org/club"
+  },
+  "locality": "Bellingham, WA",
+  "venue": "Fixture Bay",
+  "timeZone": "America/Los_Angeles",
+  "start": "2027-03-14",
+  "status": "scheduled",
+  "divisions": [
+    { "name": "Open SUP", "distances": [{ "value": 5, "unit": "km" }] }
+  ],
+  "editorialState": "approved",
+  "discovered": "2027-01-02",
+  "verified": "2027-03-01",
+  "registration": { "url": "https://example.org/entry" },
+  "sources": [
+    {
+      "url": "https://example.org/schedule?edition=2027",
+      "role": "organizer",
+      "edition": "2027",
+      "checked": "2027-03-01",
+      "facts": ["race", "sup", "date", "place", "entry", "courses", "change"]
+    }
+  ],
+  "aliases": [{ "provider": "fixture", "eventId": "123" }]
+}

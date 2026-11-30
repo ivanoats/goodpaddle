@@ -1,12 +1,21 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
+import { raceId, raceSchema } from './lib/races';
 const shared = {
   title: z.string().trim().min(1),
   description: z.string().trim().min(1),
   draft: z.boolean().default(false),
 };
 export const collections = {
+  races: defineCollection({
+    loader: glob({
+      base: './src/content/races',
+      pattern: '**/*.json',
+      generateId: ({ entry }) => raceId(entry),
+    }),
+    schema: raceSchema,
+  }),
   pages: defineCollection({
     loader: glob({
       pattern: '**/*.md',
