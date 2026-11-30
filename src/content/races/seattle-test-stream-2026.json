@@ -1,0 +1,41 @@
+{
+  "name": "Seattle Test Stream",
+  "edition": "2026",
+  "organizer": {
+    "name": "Adam Tischler (community race promoter)",
+    "url": "https://harbormaster.paddletube.com/seattle/"
+  },
+  "locality": "Seattle, WA",
+  "venue": "14th Ave Boat Launch, Ballard",
+  "timeZone": "America/Los_Angeles",
+  "start": "2026-11-29",
+  "status": "scheduled",
+  "startTime": "08:30",
+  "divisions": [
+    {
+      "name": "5K",
+      "distances": [
+        {
+          "value": 5,
+          "unit": "km"
+        }
+      ]
+    },
+    {
+      "name": "Sprints",
+      "distances": []
+    }
+  ],
+  "editorialState": "approved",
+  "discovered": "2026-11-25",
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "url": "https://harbormaster.paddletube.com/seattle/",
+      "role": "organizer",
+      "edition": "2026",
+      "checked": "2026-11-30",
+      "facts": ["race", "date", "place", "sup", "courses", "entry"]
+    }
+  ]
+}
