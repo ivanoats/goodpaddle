@@ -39,6 +39,7 @@ export const raceSchema = z
   .strictObject({
     name: text,
     edition: text,
+    revision: z.number().int().nonnegative().optional(),
     seriesId: z.string().regex(slug).optional(),
     round: text.optional(),
     organizer: z.strictObject({ name: text, url }),

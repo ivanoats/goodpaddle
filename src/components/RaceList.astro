@@ -1,14 +1,14 @@
 ---
 import { displayDate, type Occurrence } from '../lib/races';
-import { raceList } from '../styles/site';
+import { courseText } from '../lib/race-feeds';
 interface Props {
   records: Occurrence[];
-  past?: boolean;
-  grouped?: boolean;
+  section: 'past' | 'postponed' | 'upcoming';
 }
-const { records, past = false, grouped = true } = Astro.props;
-const groups = Map.groupBy(records, (r) =>
-  grouped ? r.data.start!.slice(0, 7) : '',
+const { records, section } = Astro.props;
+const groups = Map.groupBy(
+  records,
+  ({ data: r }) => r.start?.slice(0, 7) ?? '',
 );
 ---
 
@@ -16,120 +16,148 @@ const groups = Map.groupBy(records, (r) =>
   const Heading = month ? 'h4' : 'h3';
   return (
     <>
-      {month && <h3>{displayDate(month + '-01', true)}</h3>}
-      <ul class={raceList}>
-        {entries.map(({ id, data: r }) => (
-          <li id={id}>
-            <Heading>
-              <a href={'#' + id}>{r.name}</a>
-            </Heading>
-            <p>
-              <strong>{r.status[0].toUpperCase() + r.status.slice(1)}</strong> ·{' '}
-              {r.start ? (
-                <>
-                  <time datetime={r.start}>{displayDate(r.start)}</time>
-                  {r.end && r.end !== r.start && (
+      {month && (
+        <h3 class="race-month" id={section + ':' + month}>
+          {displayDate(month + '-01', true)}
+        </h3>
+      )}
+      <ul class="race-entries" role="list">
+        {entries.map(({ id, data: r }) => {
+          const day = r.start ?? r.previousStart!;
+          const weekday = new Intl.DateTimeFormat('en-US', {
+            weekday: 'short',
+            timeZone: 'UTC',
+          }).format(new Date(day + 'T12:00Z'));
+          return (
+            <li id={id}>
+              <div class="race-date" aria-hidden="true">
+                <span>{weekday}</span>
+                <b>{Number(day.slice(-2))}</b>
+              </div>
+              <div class="race-info">
+                <Heading>
+                  <a href={'#' + id}>{r.name}</a>
+                </Heading>
+                <p class="venue">
+                  {r.venue}, {r.locality}
+                </p>
+                <p class="when">
+                  <strong data-status={r.status}>
+                    {r.status[0].toUpperCase() + r.status.slice(1)}
+                  </strong>{' '}
+                  ·{' '}
+                  {r.start ? (
                     <>
-                      {' '}
-                      – <time datetime={r.end}>{displayDate(r.end)}</time>
+                      <time datetime={r.start}>{displayDate(r.start)}</time>
+                      {r.end && r.end !== r.start && (
+                        <>
+                          {' '}
+                          – <time datetime={r.end}>{displayDate(r.end)}</time>
+                        </>
+                      )}
+                      {r.startTime && (
+                        <>
+                          {' '}
+                          · {r.startTime} ({r.timeZone})
+                        </>
+                      )}
                     </>
+                  ) : (
+                    'New date to be announced.'
                   )}
-                  {r.startTime && (
-                    <>
-                      {' '}
-                      · {r.startTime} ({r.timeZone})
-                    </>
-                  )}
-                </>
-              ) : (
-                'New date to be announced.'
-              )}
-            </p>
-            {r.previousStart && (
-              <p>
-                Previously announced for{' '}
-                <time datetime={r.previousStart}>
-                  {displayDate(r.previousStart)}
-                </time>
-                .
-              </p>
-            )}
-            {r.changeNote && <p>{r.changeNote}</p>}
-            <p>
-              {r.venue}, {r.locality}
-              {r.launch && <> · {r.launch}</>}
-            </p>
-            {r.divisions.length ? (
-              <ul>
-                {r.divisions.map((d) => (
-                  <li>
-                    {d.name} ·{' '}
-                    {d.distances.length
-                      ? d.distances
-                          .map(
-                            (v) =>
-                              `${v.value}${v.minimum ? '+' : ''} ${v.unit}`,
-                          )
-                          .join(', ')
-                      : 'Distance not announced.'}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p>Course distances not confirmed.</p>
-            )}
-            <p>
-              Organized by <a href={r.organizer.url}>{r.organizer.name}</a>.
-            </p>
-            <p>
-              {r.registration?.opens && (
-                <>
-                  Registration opens{' '}
-                  <time datetime={r.registration.opens}>
-                    {displayDate(r.registration.opens)}
-                  </time>
-                  .{' '}
-                </>
-              )}
-              {r.registration?.closes ? (
-                <>
-                  Registration closes{' '}
-                  <time datetime={r.registration.closes}>
-                    {displayDate(r.registration.closes)}
-                  </time>
-                  .
-                </>
-              ) : (
-                'Closing date not announced.'
-              )}
-            </p>
-            {!past && r.status === 'scheduled' && (
-              <p>
-                <a href={r.registration?.url ?? r.organizer.url}>
-                  {r.registration?.url
-                    ? 'Registration'
-                    : 'Organizer entry information'}{' '}
-                  for {r.name}
-                </a>
-              </p>
-            )}
-            <p>
-              Last verified{' '}
-              <time datetime={r.verified}>{displayDate(r.verified)}</time>.
-            </p>
-            <ul>
-              {r.sources
-                .filter((s) => s.edition === r.edition && s.role !== 'listing')
-                .map((s) => (
-                  <li>
-                    <a href={s.url}>
-                      {r.name} {s.role} source
-                    </a>
-                  </li>
-                ))}
-            </ul>
-          </li>
-        ))}
+                </p>
+                {r.previousStart && (
+                  <p>
+                    Previously announced for{' '}
+                    <time datetime={r.previousStart}>
+                      {displayDate(r.previousStart)}
+                    </time>
+                    .
+                  </p>
+                )}
+                {r.changeNote && <p>{r.changeNote}</p>}
+                {r.divisions.length ? (
+                  <ul class="courses" role="list">
+                    {r.divisions.map((d) => (
+                      <li>
+                        {courseText(d)}
+                        {!d.distances.length && ' · Distance not announced.'}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p class="muted">Course distances not confirmed.</p>
+                )}
+                <details>
+                  <summary>
+                    Entry details and sources
+                    <span class="visually-hidden"> for {r.name}</span>
+                  </summary>
+                  <div class="entry-details">
+                    {r.launch && <p>{r.launch}</p>}
+                    <p>
+                      Organized by{' '}
+                      <a href={r.organizer.url}>{r.organizer.name}</a>.
+                    </p>
+                    <p>
+                      {r.registration?.opens && (
+                        <>
+                          Registration opens{' '}
+                          <time datetime={r.registration.opens}>
+                            {displayDate(r.registration.opens)}
+                          </time>
+                          .{' '}
+                        </>
+                      )}
+                      {r.registration?.closes ? (
+                        <>
+                          Registration closes{' '}
+                          <time datetime={r.registration.closes}>
+                            {displayDate(r.registration.closes)}
+                          </time>
+                          .
+                        </>
+                      ) : (
+                        'Closing date not announced.'
+                      )}
+                    </p>
+                    {section === 'upcoming' && r.status === 'scheduled' && (
+                      <p>
+                        <a href={r.registration?.url ?? r.organizer.url}>
+                          {r.registration?.url
+                            ? 'Registration'
+                            : 'Organizer entry information'}{' '}
+                          for {r.name}
+                        </a>
+                      </p>
+                    )}
+                    <p>
+                      Last verified{' '}
+                      <time datetime={r.verified}>
+                        {displayDate(r.verified)}
+                      </time>
+                      .
+                    </p>
+                    <ul>
+                      {r.sources
+                        .filter(
+                          (s) =>
+                            s.edition === r.edition && s.role !== 'listing',
+                        )
+                        .map((s) => (
+                          <li>
+                            <a href={s.url}>
+                              {r.name} {s.role} source
+                            </a>
+                          </li>
+                        ))}
+                    </ul>
+                  </div>
+                </details>
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </>
   );

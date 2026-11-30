@@ -1,16 +1,32 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import Site from '../../layouts/Site.astro';
 import RaceList from '../../components/RaceList.astro';
-import { calendar, localDay, displayDate } from '../../lib/races';
-import * as styles from '../../styles/site';
+import photo from '../../assets/optimized/group-paddle.webp';
+import { calendar, displayDate, localDay } from '../../lib/races';
+import { ballard, eventGraph } from '../../lib/race-feeds';
+import '../../styles/race-calendar.css';
 const at = new Date(process.env.CALENDAR_BUILD_AT ?? Date.now());
-const asOf = localDay(at, 'America/Los_Angeles');
-const seattleMonth = Number(asOf.slice(5, 7));
-const ballardInSeason = seattleMonth >= 10 || seattleMonth <= 4;
-const { upcoming, postponed, past } = calendar(
-  await getCollection('races'),
-  at,
+const asOf = localDay(at, ballard.zone);
+const races = await getCollection('races');
+const { upcoming, postponed, past } = calendar(races, at);
+const months = [
+  ...new Set(upcoming.map((record) => record.data.start!.slice(0, 7))),
+];
+const inSeason = ballard.months.includes(Number(asOf.slice(5, 7)));
+const pageBase = Astro.site!;
+const feedBase =
+  process.env.CONTEXT === 'deploy-preview' && process.env.DEPLOY_PRIME_URL
+    ? process.env.DEPLOY_PRIME_URL
+    : pageBase;
+const subscription = new URL('/races/calendar.ics', feedBase).href.replace(
+  /^https?:/,
+  'webcal:',
+);
+const structured = JSON.stringify(eventGraph(races, pageBase)).replace(
+  /</g,
+  '\\u003c',
 );
 ---
 
@@ -18,48 +34,92 @@ const { upcoming, postponed, past } = calendar(
   title="Pacific Northwest paddle race calendar"
   description="Pacific Northwest races for SUPs, kayaks, surfskis, and one- and two-person outrigger canoes."
 >
-  <article class={styles.prose}>
-    <h1 class={styles.title}>Pacific Northwest paddle race calendar</h1>
-    <p>
-      SUP, kayak, surfski, and one- and two-person outrigger canoe races.
-      Calendar as of <time datetime={asOf}>{displayDate(asOf)}</time>.
-    </p>
-    <h2>Upcoming races</h2>
-    {upcoming.length ? (
-      <RaceList records={upcoming} />
-    ) : (
-      <p>No verified upcoming dated races are listed.</p>
-    )}
+  <script is:inline type="application/ld+json" set:html={structured} />
+  <article class="race-calendar">
+    <header class="race-mast">
+      <div class="mast-copy">
+        <h1>
+          <span>Pacific Northwest</span> Paddle race calendar
+        </h1>
+        <p>
+          Races for SUPs, kayaks, surfskis, and one- and two-person outrigger
+          canoes.
+        </p>
+        <div class="feed-links">
+          <a class="subscribe" href={subscription}>
+            Subscribe to calendar
+          </a>
+          <a href="/races/calendar.ics" download="good-paddle-races.ics">
+            Download .ics
+          </a>
+        </div>
+      </div>
+      <Image
+        src={photo}
+        alt="Paddlers gathered on the water around a racer taking a stroke"
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 750px) 52vw, 100vw"
+        loading="eager"
+        class="race-photo"
+      />
+    </header>
+    <div class="calendar-grid">
+      <section aria-labelledby="upcoming-races" class="season-list">
+        <div class="season-heading">
+          <h2 id="upcoming-races">Upcoming races</h2>
+          <p>
+            As of <time datetime={asOf}>{displayDate(asOf)}</time>
+          </p>
+        </div>
+        {months.length > 0 && (
+          <nav
+            aria-label="Jump to a month or recurring races"
+            class="month-links"
+          >
+            {months.map((month) => (
+              <a href={'#upcoming:' + month}>
+                {new Intl.DateTimeFormat('en-US', {
+                  month: 'short',
+                  year: '2-digit',
+                  timeZone: 'UTC',
+                }).format(new Date(month + '-01T12:00Z'))}
+              </a>
+            ))}
+            <a href="#recurring-local-races">Recurring races</a>
+          </nav>
+        )}
+        {upcoming.length ? (
+          <RaceList records={upcoming} section="upcoming" />
+        ) : (
+          <p>No verified upcoming dated races are listed.</p>
+        )}
+      </section>
+      <aside class="local-races" aria-labelledby="recurring-local-races">
+        <h2 id="recurring-local-races">Recurring local races</h2>
+        <p class="season-status">
+          {inSeason ? 'In season' : 'Back in October'}
+        </p>
+        <h3 id={ballard.id}>
+          <a href={'#' + ballard.id}>{ballard.name}</a>
+        </h3>
+        <p class="weekly-time">
+          Sundays at <time datetime={ballard.time}>8:30 a.m.</time>
+        </p>
+        <p>October through April · Seattle</p>
+        <p class="weekly-route">{ballard.description}</p>
+      </aside>
+    </div>
     {postponed.length > 0 && (
-      <>
+      <section class="archive">
         <h2>Postponed races</h2>
-        <RaceList records={postponed} grouped={false} />
-      </>
+        <RaceList records={postponed} section="postponed" />
+      </section>
     )}
-    <section aria-labelledby="recurring-local-races">
-      <h2 id="recurring-local-races">Recurring local races</h2>
-      <h3 id="ballard-sunday-5k">
-        <a href="#ballard-sunday-5k">Ballard Sunday 5K “fake race”</a>
-      </h3>
-      <p>
-        <strong>{ballardInSeason ? 'In season' : 'Back in October'}</strong> ·
-        Sundays, October through April · Seattle
-      </p>
-      <p>
-        Park at the 14th Ave boat ramp around{' '}
-        <time datetime="08:00">8:00 a.m.</time> to set up and warm up on the
-        water. The race starts at <time datetime="08:30">8:30 a.m.</time> under
-        the Ballard Bridge.
-      </p>
-      <p>
-        Paddle to the Fremont Bridge and back for 5 km, then meet for donuts.
-      </p>
-    </section>
     {past.length > 0 && (
-      <>
+      <section class="archive">
         <h2>Past races</h2>
-        <RaceList records={past} past />
-      </>
+        <RaceList records={past} section="past" />
+      </section>
     )}
   </article>
 </Site>

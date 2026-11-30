@@ -58,9 +58,11 @@ After the manual path and editorial ownership are approved, separately authorize
 - **Sound Rowers.** The November 25 watch report lists the club among its sources. Use the season schedule to find races, then check each event’s entry details for SUP participation. [Sound Rowers race schedule](https://www.soundrowers.org/race-schedule/)
 - **Ocean Flight.** Use its regional schedule to find leads, including Sound Rowers and PNWORCA races. Match by edition and round across calendars, then confirm SUP eligibility and course distances with the organizer. [Ocean Flight PNW Race Schedule](https://oceanflight.com/pages/race-schedule)
 
-## After the first release
+## Calendar subscriptions and structured data
 
-A future subscribable .ics feed could use a permanent URL and the approved race collection. When implementing it, test three successive feed versions for one race, starting with its original listing, then rescheduling it and finally cancelling it. All three must use the same `UID` derived from the stable race ID. Refresh a calendar subscription and verify that the existing event moves to the new date and then reflects `STATUS:CANCELLED` without creating a duplicate. Choose a retention period for cancelled entries so subscribers can pick up the change between refreshes.
+The website offers a subscribable feed at `/races/calendar.ics`. Keep the existing race ID and increment its optional integer `revision` (initially zero) when changing a published occurrence. The iCalendar UID stays fixed. Approved cancellations remain in the feed with cancelled status for as long as the archived race is retained. Undated postponements retain the previously announced date and are marked tentative with “Postponed” in the title. Date ranges are inclusive on the website. Multi-day entries with no verified finish time cover their local calendar days and include any known start time in the description.
+
+The race list embeds Schema.org Event JSON-LD using the same approved records. The recurring Ballard listing has a seasonal schedule in the markup and one repeating event in the subscription. Calendar apps can subscribe via the button or use the HTTPS URL from the download link in their “Subscribe from URL” field.
 
 ## Initial leads awaiting independent verification
 
