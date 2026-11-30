@@ -3,11 +3,11 @@ on:
   workflow_run:
     workflows: [CI]
     types: [completed]
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
     inputs:
       run_id:
-        description: Successful master push CI run ID (choose an earlier run to roll back)
+        description: Successful main push CI run ID (choose an earlier run to roll back)
         required: true
         type: string
 permissions: {}
@@ -20,7 +20,7 @@ jobs:
       contents: read
       actions: read
       checks: read
-    if: vars.DEPLOY_ENABLED == 'true' && (github.event_name == 'workflow_run' || github.ref == 'refs/heads/master')
+    if: vars.DEPLOY_ENABLED == 'true' && (github.event_name == 'workflow_run' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     outputs:
@@ -44,11 +44,11 @@ jobs:
           [[ "$SONAR_ENABLED" == true && "$DEEPSOURCE_ENABLED" == true ]]
           [[ -n "$EXTERNAL_CHECKS" ]]
           run=$(gh api "repos/$REPO/actions/runs/$RUN_ID")
-          jq -e '.conclusion == "success" and .event == "push" and .head_branch == "master" and .path == ".github/workflows/ci.yml"' <<< "$run" > /dev/null
+          jq -e '.conclusion == "success" and .event == "push" and .head_branch == "main" and .path == ".github/workflows/ci.yml"' <<< "$run" > /dev/null
           sha=$(jq -r '.head_sha' <<< "$run")
           # Automatic releases must still be the current default-branch head.
           if [[ "$EVENT_NAME" == workflow_run ]]; then
-            head=$(gh api "repos/$REPO/git/ref/heads/master" --jq '.object.sha')
+            head=$(gh api "repos/$REPO/git/ref/heads/main" --jq '.object.sha')
             [[ "$sha" == "$head" ]]
           fi
           names=$(jq -cn --arg names "$EXTERNAL_CHECKS" '$names | split(",") | map(gsub("^ +| +$"; ""))')
