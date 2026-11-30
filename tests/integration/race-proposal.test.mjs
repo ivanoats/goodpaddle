@@ -68,6 +68,13 @@ test('rehearse data-only review against exact revisions and competing proposals'
       (await reviewRace(observation, collection, [join(cwd, path)])).kind,
       'review',
     );
+    const altName = join(cwd, 'bay-race.json');
+    const sample = JSON.parse(original);
+    await writeFile(altName, JSON.stringify({ ...sample, aliases: [] }));
+    assert.deepEqual(await reviewRace(observation, collection, [altName]), {
+      kind: 'review',
+    });
+    await rm(altName);
     await rm(observation);
     const approved = save();
     const check = (head, reviewed, competing = []) =>
@@ -93,6 +100,32 @@ test('rehearse data-only review against exact revisions and competing proposals'
     await writeFile(join(cwd, 'unrelated.js'), '// fixture');
     const mixed = save();
     assert.throws(() => check(mixed, mixed), /occurrence-only/);
+    git('checkout', '--detach', '-q', base);
+    await mkdir(collection, { recursive: true });
+    const alternative = join(collection, 'bay-race.json');
+    await writeFile(alternative, original);
+    const sameAlias = save();
+    assert.throws(
+      () => check(approved, approved, [sameAlias]),
+      /Reconcile occurrence identities/,
+    );
+    await writeFile(alternative, JSON.stringify({ ...sample, aliases: [] }));
+    const plausibleMatch = save();
+    assert.throws(
+      () => check(approved, approved, [plausibleMatch]),
+      /Reconcile occurrence identities/,
+    );
+    await writeFile(
+      alternative,
+      JSON.stringify({
+        ...sample,
+        edition: '2028',
+        editorialState: 'pending',
+        aliases: [],
+      }),
+    );
+    const anotherEdition = save();
+    assert.deepEqual(check(approved, approved, [anotherEdition]), [path]);
   } finally {
     await rm(cwd, { recursive: true, force: true });
   }

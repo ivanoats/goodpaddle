@@ -162,6 +162,19 @@ export function normalizedSource(value: string) {
   return sourceUrl.href;
 }
 
+const normalize = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+
+function sameEditionAndRound(a: Race, b: Race) {
+  return (
+    normalize(a.edition) === normalize(b.edition) &&
+    (!a.round || !b.round || normalize(a.round) === normalize(b.round))
+  );
+}
+
 // A similar name or shared series website alone never establishes identity.
 export function matchOccurrence(candidate: Occurrence, records: Occurrence[]) {
   const aliases = new Set(candidate.data.aliases.map(aliasKey));
@@ -170,28 +183,25 @@ export function matchOccurrence(candidate: Occurrence, records: Occurrence[]) {
       r.id === candidate.id ||
       r.data.aliases.some((a) => aliases.has(aliasKey(a))),
   );
-  if (exact.length === 1) return { kind: 'existing', id: exact[0].id } as const;
-  const normalize = (s: string) =>
-    s
-      .toLowerCase()
-      .replace(/[^\p{L}\p{N}]+/gu, ' ')
-      .trim();
+  if (exact.length > 0) {
+    if (
+      exact.length === 1 &&
+      sameEditionAndRound(candidate.data, exact[0].data)
+    )
+      return { kind: 'existing', id: exact[0].id } as const;
+    return { kind: 'review' } as const;
+  }
   const incoming = candidate.data;
   const urls = new Set(incoming.sources.map((s) => normalizedSource(s.url)));
   const possible = records.filter(
     ({ data: r }) =>
-      normalize(r.edition) === normalize(incoming.edition) &&
-      !(
-        r.round &&
-        incoming.round &&
-        normalize(r.round) !== normalize(incoming.round)
-      ) &&
+      sameEditionAndRound(r, incoming) &&
       normalize(r.organizer.name) === normalize(incoming.organizer.name) &&
       normalize(r.locality) === normalize(incoming.locality) &&
       (normalize(r.name) === normalize(incoming.name) ||
         r.sources.some((s) => urls.has(normalizedSource(s.url)))),
   );
-  return exact.length || possible.length
+  return possible.length
     ? ({ kind: 'review' } as const)
     : ({ kind: 'new' } as const);
 }

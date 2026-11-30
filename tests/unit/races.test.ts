@@ -77,6 +77,18 @@ describe('publication contract', () => {
     ).toThrow(/alias/);
     expect(() => validateOccurrences([record('a'), record('b')])).not.toThrow();
   });
+  it.each([{ edition: '2028' }, { round: '2' }])(
+    'flags conflicting metadata even for a known ID or alias: %o',
+    (changes) => {
+      const prior = record('bay-2027', { ...data, round: '1' });
+      for (const id of ['bay-2027', 'renamed']) {
+        const observation = record(id, { ...prior.data, ...changes });
+        expect(matchOccurrence(observation, [prior])).toEqual({
+          kind: 'review',
+        });
+      }
+    },
+  );
   it('resolves provider identity and sends uncertain matches for review', () => {
     expect(
       matchOccurrence({ id: 'incoming', data }, [{ id: 'old', data }]),

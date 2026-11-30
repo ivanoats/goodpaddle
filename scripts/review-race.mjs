@@ -38,12 +38,26 @@ export async function reviewRace(
   const files = (await readdir(collection))
     .filter((name) => name.endsWith('.json'))
     .map((name) => join(collection, name));
-  const records = await Promise.all(
-    [...files, ...openProposals].map(readOccurrence),
+  const [published, proposed] = await Promise.all([
+    Promise.all(files.map(readOccurrence)),
+    Promise.all(openProposals.map(readOccurrence)),
+  ]);
+  const publishedMatch = matchOccurrence(candidate, published);
+  if (publishedMatch.kind === 'review') return publishedMatch;
+  const publishedRecord = published.find(
+    (record) => record.id === publishedMatch.id,
   );
-  const match = matchOccurrence(candidate, records);
+  const proposalMatch = matchOccurrence(candidate, proposed);
+  if (
+    publishedRecord &&
+    (proposalMatch.kind !== 'new' ||
+      matchOccurrence(publishedRecord, proposed).kind !== 'new')
+  )
+    return { kind: 'review' };
+  const match = publishedRecord ? publishedMatch : proposalMatch;
   if (match.kind !== 'existing') return match;
-  const existing = records.find((record) => record.id === match.id);
+  const existing =
+    publishedRecord ?? proposed.find((record) => record.id === match.id);
   return {
     kind: isDeepStrictEqual(
       substantiveFields(existing.data),
