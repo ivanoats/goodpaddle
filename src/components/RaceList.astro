@@ -66,14 +66,17 @@ const groups = Map.groupBy(records, (r) =>
                     {d.name} ·{' '}
                     {d.distances.length
                       ? d.distances
-                          .map((v) => v.value + ' ' + v.unit)
+                          .map(
+                            (v) =>
+                              `${v.value}${v.minimum ? '+' : ''} ${v.unit}`,
+                          )
                           .join(', ')
                       : 'Distance not announced.'}
                   </li>
                 ))}
               </ul>
             ) : (
-              <p>SUP course distances not announced.</p>
+              <p>Course distances not confirmed.</p>
             )}
             <p>
               Organized by <a href={r.organizer.url}>{r.organizer.name}</a>.

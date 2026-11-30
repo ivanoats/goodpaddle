@@ -41,6 +41,10 @@ Use one build timestamp and derive the current calendar date in each event’s I
 
 Use the existing site layout, skip link, navigation, theme and Verdant semantic tokens. Offer a chronological list with month headings, textual statuses, machine-readable dates, descriptive organizer links and an honest empty state. Reading the calendar and following a link must work with JavaScript disabled. A semantic list also accommodates several events on one day and longer change notices at narrow widths.
 
+## Expanded craft coverage
+
+The calendar includes races open to SUP, kayak, surfski, OC1 or OC2. Mixed events qualify when at least one of those craft can race. Exclude shell-only and OC6-only events. For the Sound Rowers series, use the organizer’s season schedule, standing boat classifications and each event’s restrictions together. The editor confirmed SUP participation across this series. Published event course lengths can be listed by course name. Attribute a course to a particular craft only when the organizer makes that assignment. Hold conflicting race dates for confirmation.
+
 ## Alternatives and trade-offs
 
 | Alternative                             | Why choose the proposed approach                                                                                                                                                              |

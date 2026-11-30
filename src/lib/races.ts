@@ -4,7 +4,8 @@ const text = z.string().trim().min(1);
 const url = z.url({ protocol: /^https?$/ });
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const date = z.iso.date();
-const requiredFacts = ['race', 'sup', 'date', 'place'] as const;
+const requiredFacts = ['race', 'date', 'place'] as const;
+const craftFacts = ['sup', 'kayak', 'surfski', 'oc1', 'oc2'] as const;
 const source = z.strictObject({
   url,
   role: z.enum(['organizer', 'host', 'registration', 'listing']),
@@ -12,7 +13,14 @@ const source = z.strictObject({
   checked: date,
   facts: z
     .array(
-      z.enum([...requiredFacts, 'courses', 'entry', 'change', 'announcement']),
+      z.enum([
+        ...requiredFacts,
+        ...craftFacts,
+        'courses',
+        'entry',
+        'change',
+        'announcement',
+      ]),
     )
     .min(1),
 });
@@ -58,6 +66,7 @@ export const raceSchema = z
             .array(
               z.strictObject({
                 value: z.number().positive(),
+                minimum: z.literal(true).optional(),
                 unit: z.enum(['km', 'mi', 'nmi', 'm']),
               }),
             )
@@ -112,6 +121,8 @@ export const raceSchema = z
       (s) => s.edition === r.edition && s.role !== 'listing',
     );
     const facts = new Set(authoritative.flatMap((s) => s.facts));
+    if (!craftFacts.some((craft) => facts.has(craft)))
+      issue('Missing evidence for an eligible paddling craft');
     const needed: z.infer<typeof source>['facts'] = [...requiredFacts];
     if (r.divisions.length) needed.push('courses');
     if (r.registration) needed.push('entry');

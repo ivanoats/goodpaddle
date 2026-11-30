@@ -13,19 +13,20 @@ const { upcoming, postponed, past } = calendar(
 ---
 
 <Site
-  title="Pacific Northwest SUP race calendar"
-  description="Stand-up paddleboard races around Puget Sound, Bellingham, Vancouver, BC, and Portland, Oregon."
+  title="Pacific Northwest paddle race calendar"
+  description="Pacific Northwest races for SUPs, kayaks, surfskis, and one- and two-person outrigger canoes."
 >
   <article class={styles.prose}>
-    <h1 class={styles.title}>Pacific Northwest SUP race calendar</h1>
+    <h1 class={styles.title}>Pacific Northwest paddle race calendar</h1>
     <p>
+      SUP, kayak, surfski, and one- and two-person outrigger canoe races.
       Calendar as of <time datetime={asOf}>{displayDate(asOf)}</time>.
     </p>
     <h2>Upcoming races</h2>
     {upcoming.length ? (
       <RaceList records={upcoming} />
     ) : (
-      <p>No verified upcoming SUP races are listed.</p>
+      <p>No verified upcoming paddle races are listed.</p>
     )}
     {postponed.length > 0 && (
       <>
