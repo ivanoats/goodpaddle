@@ -1,4 +1,5 @@
 ---
+import Paddle from '../assets/paddle.svg';
 import { getCollection } from 'astro:content';
 import { navigation, publishedPosts } from '../lib/content';
 import * as styles from '../styles/site';
@@ -45,7 +46,14 @@ const canonical = new URL(
     <div class={styles.shell}>
       <header class={styles.header}>
         <a class={styles.brand} href="/" aria-label="Good Paddle home">
-          Good ❖ Paddle
+          Good{' '}
+          <Paddle
+            width="1em"
+            height="1em"
+            aria-hidden="true"
+            focusable="false"
+          />{' '}
+          Paddle
         </a>
         <nav aria-label="Main navigation" class={styles.nav}>
           {links.map((link) => (
