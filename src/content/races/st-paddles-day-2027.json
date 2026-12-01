@@ -1,0 +1,52 @@
+{
+  "name": "St. Paddles Day Race",
+  "edition": "2027",
+  "organizer": {
+    "name": "Alderbrook Resort & Salmon Bay Paddle",
+    "url": "https://www.salmonbaypaddle.com/st-paddles-day-race/"
+  },
+  "locality": "Union, WA",
+  "venue": "Alderbrook Resort, Hood Canal",
+  "timeZone": "America/Los_Angeles",
+  "start": "2027-03-13",
+  "status": "scheduled",
+  "editorialState": "pending",
+  "discovered": "2026-11-29",
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "url": "https://www.salmonbaypaddle.com/st-paddles-day-race/",
+      "role": "organizer",
+      "edition": "2027",
+      "checked": "2026-11-30",
+      "facts": [
+        "race",
+        "date",
+        "place"
+      ]
+    },
+    {
+      "url": "https://paddlingthesalishsea.substack.com/p/exploring-the-tahuya-river-off-hood",
+      "role": "organizer",
+      "edition": "2027",
+      "checked": "2026-11-30",
+      "facts": [
+        "race",
+        "date",
+        "place"
+      ]
+    },
+    {
+      "url": "https://www.webscorer.com/race?raceid=424452",
+      "role": "registration",
+      "edition": "2026",
+      "checked": "2026-11-30",
+      "facts": [
+        "race",
+        "sup",
+        "date",
+        "place"
+      ]
+    }
+  ]
+}
