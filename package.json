@@ -51,7 +51,7 @@
     "@vitest/coverage-v8": "5.1.1",
     "astro": "7.4.13",
     "cheerio": "1.2.0",
-    "eslint": "10.15.0",
+    "eslint": "10.16.0",
     "globals": "17.13.0",
     "ical.js": "2.2.1",
     "prettier": "3.9.10",
