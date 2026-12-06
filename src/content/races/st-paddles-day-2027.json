@@ -1,0 +1,38 @@
+{
+  "name": "St. Paddle's Day Race",
+  "edition": "2027",
+  "organizer": {
+    "name": "Salmon Bay Paddle and Alderbrook Resort",
+    "url": "https://www.salmonbaypaddle.com/st-paddles-day-race/"
+  },
+  "locality": "Union, WA",
+  "venue": "Alderbrook Resort",
+  "waterways": ["Hood Canal"],
+  "timeZone": "America/Los_Angeles",
+  "start": "2027-03-13",
+  "status": "scheduled",
+  "entryNotes": [
+    "As of December 6, 2026, online registration for 2027 has yet to open. Email co-race director Rob Casey at rob@salmonbaypaddle.com about registration or race classes.",
+    "The prior schedule listed check-in from 9 to 10:30 a.m., a mandatory safety meeting at 10:30 a.m., the 6-mile start at 11 a.m. and the 3-mile start at 11:05 a.m. Check the organizer’s page for the 2027 schedule.",
+    "Call Alderbrook Resort at (360) 898-2200 to ask about the racer discount and Saturday availability. The previous rate was $125 per night."
+  ],
+  "editorialState": "approved",
+  "discovered": "2026-12-06",
+  "verified": "2026-12-06",
+  "sources": [
+    {
+      "url": "https://www.salmonbaypaddle.com/st-paddles-day-race/",
+      "role": "organizer",
+      "edition": "2027",
+      "checked": "2026-12-06",
+      "facts": ["race", "date", "place", "sup", "kayak", "surfski"]
+    },
+    {
+      "url": "https://oceanflight.com/pages/race-schedule",
+      "role": "listing",
+      "edition": "2027",
+      "checked": "2026-12-06",
+      "facts": ["race", "date", "place"]
+    }
+  ]
+}

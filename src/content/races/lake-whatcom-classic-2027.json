@@ -39,8 +39,8 @@
       "url": "https://www.soundrowers.org/race-schedule/lake-whatcom-classic/",
       "role": "organizer",
       "edition": "2027",
-      "checked": "2026-11-30",
-      "facts": ["race", "date", "place", "courses"]
+      "checked": "2026-12-06",
+      "facts": ["race", "date", "place", "courses", "launch"]
     },
     {
       "url": "https://www.soundrowers.org/boat-classes/",
@@ -49,5 +49,10 @@
       "checked": "2026-11-30",
       "facts": ["sup", "kayak", "oc1", "oc2"]
     }
-  ]
+  ],
+  "venueId": "bloedel-donovan-launch",
+  "confirmedLaunch": {
+    "venueId": "bloedel-donovan-launch",
+    "source": "https://www.soundrowers.org/race-schedule/lake-whatcom-classic/"
+  }
 }

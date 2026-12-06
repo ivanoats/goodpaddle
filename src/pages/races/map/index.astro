@@ -1,0 +1,213 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../../../layouts/Site.astro';
+import { calendar, displayDate } from '../../../lib/races';
+import mapScript from 'maplibre-gl/dist/maplibre-gl.js?url';
+import mapStyles from 'maplibre-gl/dist/maplibre-gl.css?url';
+import { basemaps } from '../../../scripts/basemaps';
+const races = await getCollection('races');
+const venues = new Map(
+  (await getCollection('venues')).map((v) => [v.id, v.data]),
+);
+for (const r of races)
+  if (r.data.venueId && !venues.has(r.data.venueId))
+    throw new Error('Unknown venue for ' + r.id);
+const { upcoming, postponed } = calendar(
+  races,
+  new Date(process.env.CALENDAR_BUILD_AT ?? Date.now()),
+);
+const rows = [...upcoming, ...postponed].map(({ id, data: r }) => {
+  const venue = r.venueId ? venues.get(r.venueId) : undefined;
+  const evidence =
+    r.confirmedLaunch &&
+    r.sources.find(
+      (s) =>
+        s.url === r.confirmedLaunch?.source &&
+        s.edition === r.edition &&
+        ['organizer', 'registration'].includes(s.role) &&
+        s.facts.includes('launch'),
+    );
+  const waters = [
+    ...new Set([...(venue?.waterways ?? []), ...(r.waterways ?? [])]),
+  ];
+  return {
+    id,
+    r,
+    venue,
+    evidence,
+    waters,
+    label: evidence
+      ? 'Organizer-confirmed launch'
+      : venue
+        ? 'Approximate venue'
+        : 'Location to be mapped',
+  };
+});
+const waters = [...new Set(rows.flatMap((row) => row.waters))].sort();
+---
+
+<Site
+  title="Pacific Northwest race map"
+  description="Explore paddle races by waterway, venue and launch."
+>
+  <article class="race-atlas">
+    <header>
+      <h1>Pacific Northwest race map</h1>
+      <a href="/races/">Race calendar</a> ·{' '}
+      <a href="/races/submit/#venue">Suggest a venue</a>
+    </header>
+    <a href="#race-list">Skip to race list</a>
+    <div id="map-controls" hidden>
+      <label>
+        Waterway{' '}
+        <select id="waterway">
+          <option value="">All waterways</option>
+          {waters.map((w) => (
+            <option>{w}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Basemap{' '}
+        <select id="basemap">
+          {Object.entries(basemaps).map(([id, b]) => (
+            <option value={id} selected={id === 'positron'}>
+              {b.label}
+            </option>
+          ))}
+        </select>
+      </label>
+    </div>
+    <div id="race-map" role="region" aria-label="Race venues" hidden></div>
+    <p id="map-status" role="status"></p>
+    <section id="race-list" tabindex="-1">
+      <h2>Race list</h2>
+      <p id="venue-selection" hidden>
+        <strong></strong> · <button type="button">Show all venues</button>
+      </p>
+      <ol>
+        {rows.map(({ id, r, venue, evidence, waters, label }) => (
+          <li
+            data-waters={JSON.stringify(waters)}
+            data-venue={r.venueId}
+            data-name={venue?.name}
+            data-point={venue && JSON.stringify(venue.point)}
+            data-precision={label}
+          >
+            <h3>
+              <a href={'/races/#' + id}>{r.name}</a>
+            </h3>
+            <p>
+              {r.start ? (
+                <time datetime={r.start}>
+                  {r.dateIsWeekend && 'Weekend of '}
+                  {displayDate(r.start)}
+                  {r.end && r.end !== r.start && ' – ' + displayDate(r.end)}
+                </time>
+              ) : (
+                'New date to be announced'
+              )}{' '}
+              · {r.status}
+            </p>
+            {r.changeNote && <p>{r.changeNote}</p>}
+            <p>
+              {venue?.name ?? r.venue} · {r.locality}
+            </p>
+            <p>
+              <strong>{label}</strong>
+              {evidence && (
+                <>
+                  {' '}
+                  · <a href={evidence.url}>Organizer instructions</a> · Checked{' '}
+                  {displayDate(evidence.checked)}
+                </>
+              )}
+            </p>
+            {venue && (
+              <p>
+                <a href={venue.source}>Location source</a> ·{' '}
+                <a href={'?venue=' + r.venueId}>View venue</a>
+              </p>
+            )}
+          </li>
+        ))}
+      </ol>
+      {!rows.length && <p>No upcoming or postponed races are listed.</p>}
+    </section>
+  </article>
+  {rows.some((r) => r.venue) && (
+    <>
+      <link rel="stylesheet" href={mapStyles} />
+      <script is:inline src={mapScript}></script>
+    </>
+  )}
+  <script>
+    import '../../../scripts/race-map';
+  </script>
+</Site>
+<style>
+  .race-atlas {
+    max-width: 75rem;
+    margin: 2rem auto;
+    padding-inline: 1rem;
+  }
+  .race-atlas h1 {
+    font:
+      600 clamp(2.2rem, 6vw, 4rem)/1.08 Georgia,
+      serif;
+    margin-bottom: 0.75rem;
+  }
+  .race-atlas h2 {
+    font:
+      600 1.8rem Georgia,
+      serif;
+  }
+  .race-atlas h3 {
+    font:
+      600 1.25rem Georgia,
+      serif;
+  }
+  #map-controls label {
+    display: grid;
+    gap: 0.25rem;
+  }
+  #map-controls select {
+    color: var(--colors-ink);
+    background: var(--colors-surface-100);
+  }
+  .race-atlas header,
+  #race-list {
+    margin-block: 1.5rem;
+  }
+  #map-controls:not([hidden]) {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-block: 1rem;
+  }
+  select,
+  button {
+    font: inherit;
+    padding: 0.4rem;
+    border: 1px solid currentColor;
+  }
+  #race-map {
+    height: clamp(20rem, 56vh, 38rem);
+    background: var(--colors-surface-200);
+  }
+  #race-list li {
+    padding: 1rem 0;
+    border-top: 1px solid currentColor;
+  }
+  :global(.venue-pin) {
+    font: bold 1.1rem system-ui;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    color: white;
+    background: #085759;
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px #102b30;
+    cursor: pointer;
+  }
+</style>

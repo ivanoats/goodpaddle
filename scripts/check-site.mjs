@@ -74,16 +74,37 @@ for (const [file, $] of documents) {
   }
 }
 // Budgets apply to emitted, compressed CSS/JS and modern hero assets, not archived source photos.
-const bytes = async (suffixes) =>
+// The dedicated map loads its pinned MapLibre distribution from two isolated assets.
+const mapAssets = files.filter((file) =>
+  /\/maplibre-gl\.[\w-]+\.(js|css)$/.test(file),
+);
+for (const [file, $] of documents) {
+  if (relative(root, file) === 'races/map/index.html') continue;
+  for (const el of $('script[src],link[href]').toArray()) {
+    const url = $(el).attr('src') ?? $(el).attr('href');
+    assert(
+      !url?.includes('/maplibre-gl.'),
+      'Map library loaded outside discovery route',
+    );
+  }
+}
+const bytes = async (
+  suffixes,
+  candidates = files.filter((file) => !mapAssets.includes(file)),
+) =>
   (
     await Promise.all(
-      files
+      candidates
         .filter((file) => suffixes.some((suffix) => file.endsWith(suffix)))
         .map(
           async (file) => brotliCompressSync(await readFile(file)).byteLength,
         ),
     )
   ).reduce((a, b) => a + b, 0);
+assert(
+  (await bytes(['.js', '.css'], mapAssets)) < 350 * 1024,
+  'MapLibre exceeds route-specific 350 KiB Brotli budget',
+);
 const css = await bytes(['.css']);
 const js = await bytes(['.js']);
 assert(css < 25 * 1024, `CSS exceeds 25 KiB: ${css}`);

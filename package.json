@@ -64,5 +64,8 @@
   "type": "module",
   "engines": {
     "node": ">=24 <27"
+  },
+  "dependencies": {
+    "maplibre-gl": "5.24.1"
   }
 }

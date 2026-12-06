@@ -32,4 +32,18 @@ The [submission intake decision](submission-intake-adr.md) adds private venue an
 
 ## Release check
 
-Run the repository's `npm run verify` before release. Use the preview to follow a waterway to a venue, check the launch evidence, share that selection, and repeat the journey via the text list. Review the two story types independently of map readiness. Release each feature through its own reviewed implementation PR when its checks pass.
+Run the repository's `npm run verify` before release. Use the preview to follow a waterway to a venue, check the launch evidence, share that selection, and repeat the journey via the text list. Review the two story types independently of map readiness. Review the map and story implementation together in [PR #75](https://github.com/ivanoats/goodpaddle/pull/75).
+
+## Editor handoff
+
+The map reads venue records in `src/content/venues/`. Link an occurrence using `venueId`. Its optional `waterways` add to the venue's waterways and also work for an unmapped race. For a confirmed launch, set `confirmedLaunch.venueId` and `confirmedLaunch.source`, then record the same URL with the current edition, checked date, organizer or registration role, and the `launch` fact in that occurrence's sources. Review each round separately.
+
+Use ordinary post frontmatter plus the following fields for an approved story. Quote editions so authors can use season names as well as years. For a series, replace the subject with `{ kind: series, id: pnworca-winter-series, editions: ["2027"] }`. Add an optional `story.results` URL for the matching PaddleRace page after checking it. Draft posts are omitted from the site. Keep private submissions and contributor contact information outside the repository.
+
+```yaml
+story:
+  byline: Contributor's approved byline
+  subject: { kind: race, id: la-conner-2027, edition: '2027' }
+```
+
+Stamen Terrain uses Stadia domain authentication or a GoodPaddle-specific browser key in `PUBLIC_STADIA_MAPS_API_KEY` at build time. Configure production and preview origins in the site's Stadia property. Other styles use their providers directly.

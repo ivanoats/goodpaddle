@@ -14,6 +14,19 @@ test('calendar publishes reviewed occurrences through the installed Astro loader
     assert.match(await output(), /No verified upcoming dated races/);
     await populate(dir);
     build(dir);
+    const map = load(
+      await readFile(join(dir, 'dist/races/map/index.html'), 'utf8'),
+    );
+    assert.deepEqual(
+      map('#race-list li strong')
+        .map((_, el) => map(el).text())
+        .get(),
+      [
+        'Organizer-confirmed launch',
+        'Approximate venue',
+        'Location to be mapped',
+      ],
+    );
     const html = await output(),
       document = load(html);
     assert.equal(document('h1').length, 1);
@@ -45,7 +58,11 @@ test('calendar publishes reviewed occurrences through the installed Astro loader
       .map((_, loc) => new URL(loc.children[0].data).pathname)
       .get()
       .filter((path) => path.startsWith('/races/'));
-    assert.deepEqual(racePaths.sort(), ['/races/', '/races/submit/']);
+    assert.deepEqual(racePaths.sort(), [
+      '/races/',
+      '/races/map/',
+      '/races/submit/',
+    ]);
     const intake = load(
       await readFile(join(dir, 'dist/races/submit/index.html'), 'utf8'),
     );
@@ -78,6 +95,54 @@ test('calendar publishes reviewed occurrences through the installed Astro loader
       '---\ntitle: Collision\ndescription: Collision\n---\n',
     );
     assert.throws(() => build(dir), /Reserved page route/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('race and series stories link back to their approved editions', async () => {
+  const dir = await createSite();
+  try {
+    await populate(dir);
+    for (const [slug, subject] of Object.entries({
+      'race-account': { kind: 'race', id: 'bay', edition: '2027' },
+      'series-account': {
+        kind: 'series',
+        id: 'fixture-series',
+        editions: ['2027'],
+      },
+    })) {
+      await writeFile(
+        join(dir, 'src/content/posts', slug + '.md'),
+        [
+          '---',
+          'title: ' + slug,
+          'description: Editorial test fixture',
+          'published: 2026-12-06',
+          'story: ' +
+            JSON.stringify({
+              byline: 'Fixture paddler',
+              subject,
+              results: 'https://pnw.paddlerace.org/',
+            }),
+          '---',
+          'A story in the test fixture.',
+        ].join('\n'),
+      );
+    }
+    build(dir);
+    const html = async (path) =>
+      load(await readFile(join(dir, 'dist', path, 'index.html'), 'utf8'));
+    const calendar = await html('races');
+    assert.equal(calendar('#bay a[href^="/blog/"]').length, 2);
+    assert.equal(calendar('#cancelled a[href^="/blog/"]').length, 1);
+    const series = await html('blog/series-account');
+    assert.match(series('article').text(), /Fixture paddler/);
+    assert.equal(series('article a[href^="/races/#"]').length, 2);
+    assert.equal(
+      series('a[href="https://pnw.paddlerace.org/"]').text(),
+      'Series standings on PaddleRace',
+    );
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
