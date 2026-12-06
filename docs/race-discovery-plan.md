@@ -46,4 +46,4 @@ story:
   subject: { kind: race, id: la-conner-2027, edition: '2027' }
 ```
 
-Stamen Terrain uses Stadia domain authentication or a GoodPaddle-specific browser key in `PUBLIC_STADIA_MAPS_API_KEY` at build time. Configure production and preview origins in the site's Stadia property. Other styles use their providers directly.
+Stamen Terrain uses domain authentication on goodpaddle.com. Netlify previews label Terrain as production only and disable that option. The other seven styles work on the preview. No Stadia key is required.

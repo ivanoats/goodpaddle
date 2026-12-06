@@ -1,10 +1,5 @@
 import type { StyleSpecification } from 'maplibre-gl';
 
-const stadiaApiKey = import.meta.env.PUBLIC_STADIA_MAPS_API_KEY?.trim();
-const stadiaAuth = stadiaApiKey
-  ? `?api_key=${encodeURIComponent(stadiaApiKey)}`
-  : '';
-
 // Provider styles carry their own attribution; inline raster styles include it below.
 export const basemaps = {
   osm: {
@@ -31,7 +26,7 @@ export const basemaps = {
         basemap: {
           type: 'raster',
           tiles: [
-            `https://tiles.stadiamaps.com/tiles/stamen_terrain/{z}/{x}/{y}@2x.png${stadiaAuth}`,
+            'https://tiles.stadiamaps.com/tiles/stamen_terrain/{z}/{x}/{y}@2x.png',
           ],
           tileSize: 256,
           maxzoom: 20,

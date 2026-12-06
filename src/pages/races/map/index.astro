@@ -5,6 +5,9 @@ import { calendar, displayDate } from '../../../lib/races';
 import { version } from 'maplibre-gl/package.json';
 const mapAssets = '/maplibre/' + version + '/';
 import { basemaps } from '../../../scripts/basemaps';
+const preview =
+  process.env.CONTEXT === 'deploy-preview' ||
+  process.env.CONTEXT === 'branch-deploy';
 const races = await getCollection('races');
 const venues = new Map(
   (await getCollection('venues')).map((v) => [v.id, v.data]),
@@ -71,8 +74,13 @@ const waters = [...new Set(rows.flatMap((row) => row.waters))].sort();
         Basemap{' '}
         <select id="basemap">
           {Object.entries(basemaps).map(([id, b]) => (
-            <option value={id} selected={id === 'positron'}>
+            <option
+              value={id}
+              selected={id === 'positron'}
+              disabled={preview && id === 'stamen-terrain'}
+            >
               {b.label}
+              {preview && id === 'stamen-terrain' && ' (production only)'}
             </option>
           ))}
         </select>
