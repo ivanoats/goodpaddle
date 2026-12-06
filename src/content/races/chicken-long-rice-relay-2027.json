@@ -20,23 +20,14 @@
       "role": "organizer",
       "edition": "2027",
       "checked": "2026-12-05",
-      "facts": [
-        "race",
-        "date",
-        "place"
-      ]
+      "facts": ["race", "date", "place"]
     },
     {
       "description": "GoodPaddle editor confirms SUP, surfski, OC1 and OC2 eligibility, including firsthand attendance in 2026.",
       "role": "editor",
       "edition": "2027",
       "checked": "2026-12-05",
-      "facts": [
-        "sup",
-        "surfski",
-        "oc1",
-        "oc2"
-      ]
+      "facts": ["sup", "surfski", "oc1", "oc2"]
     }
   ]
 }

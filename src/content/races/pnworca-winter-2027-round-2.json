@@ -22,32 +22,21 @@
       "role": "organizer",
       "edition": "2027",
       "checked": "2026-12-05",
-      "facts": [
-        "race",
-        "date",
-        "place"
-      ]
+      "facts": ["race", "date", "place"]
     },
     {
       "description": "GoodPaddle editor confirms Winter Series eligibility for SUP, surfski, OC1 and OC2.",
       "role": "editor",
       "edition": "2027",
       "checked": "2026-12-05",
-      "facts": [
-        "sup",
-        "surfski",
-        "oc1",
-        "oc2"
-      ]
+      "facts": ["sup", "surfski", "oc1", "oc2"]
     },
     {
       "description": "GoodPaddle editor confirms Jericho Beach as the venue.",
       "role": "editor",
       "edition": "2027",
       "checked": "2026-12-05",
-      "facts": [
-        "place"
-      ]
+      "facts": ["place"]
     }
   ]
 }

@@ -6,25 +6,30 @@ const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const date = z.iso.date();
 const requiredFacts = ['race', 'date', 'place'] as const;
 const craftFacts = ['sup', 'kayak', 'surfski', 'oc1', 'oc2'] as const;
-const source = z.strictObject({
-  url: url.optional(),
-  description: text.optional(),
-  role: z.enum(['organizer', 'host', 'registration', 'listing', 'editor']),
-  edition: text,
-  checked: date,
-  facts: z
-    .array(
-      z.enum([
-        ...requiredFacts,
-        ...craftFacts,
-        'courses',
-        'entry',
-        'change',
-        'announcement',
-      ]),
-    )
-    .min(1),
-}).refine((s) => Boolean(s.url || s.description), 'Source needs a URL or documented provenance');
+const source = z
+  .strictObject({
+    url: url.optional(),
+    description: text.optional(),
+    role: z.enum(['organizer', 'host', 'registration', 'listing', 'editor']),
+    edition: text,
+    checked: date,
+    facts: z
+      .array(
+        z.enum([
+          ...requiredFacts,
+          ...craftFacts,
+          'courses',
+          'entry',
+          'change',
+          'announcement',
+        ]),
+      )
+      .min(1),
+  })
+  .refine(
+    (s) => Boolean(s.url || s.description),
+    'Source needs a URL or documented provenance',
+  );
 
 export function raceId(filename: string) {
   if (
@@ -206,7 +211,9 @@ export function matchOccurrence(candidate: Occurrence, records: Occurrence[]) {
     return { kind: 'review' } as const;
   }
   const incoming = candidate.data;
-  const urls = new Set(incoming.sources.flatMap((s) => s.url ? [normalizedSource(s.url)] : []));
+  const urls = new Set(
+    incoming.sources.flatMap((s) => (s.url ? [normalizedSource(s.url)] : [])),
+  );
   const possible = records.filter(
     ({ data: r }) =>
       sameEditionAndRound(r, incoming) &&
