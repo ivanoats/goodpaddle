@@ -70,7 +70,7 @@ header nav a[aria-current='page'] {
 .photo-legend {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 1rem;
   padding-block: 0.65rem;
   border-bottom: 1px solid var(--colors-border);
