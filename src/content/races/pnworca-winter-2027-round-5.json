@@ -1,0 +1,35 @@
+{
+  "name": "PNWORCA Winter Series #5: False Creek / CORA",
+  "edition": "2027",
+  "organizer": {
+    "name": "PNWORCA",
+    "url": "https://pnworca.org/"
+  },
+  "locality": "Vancouver, BC",
+  "venue": "Venue not announced",
+  "timeZone": "America/Vancouver",
+  "start": "2027-02-27",
+  "dateIsWeekend": true,
+  "status": "scheduled",
+  "seriesId": "pnworca-winter-series",
+  "round": "5",
+  "editorialState": "approved",
+  "discovered": "2026-12-05",
+  "verified": "2026-12-05",
+  "sources": [
+    {
+      "description": "PNWORCA 2027 Race Calendar graphic posted on Facebook by a longstanding club race organizer; supplied by GoodPaddle editor on December 5, 2026.",
+      "role": "organizer",
+      "edition": "2027",
+      "checked": "2026-12-05",
+      "facts": ["race", "date", "place"]
+    },
+    {
+      "description": "GoodPaddle editor confirms Winter Series eligibility for SUP, surfski, OC1 and OC2.",
+      "role": "editor",
+      "edition": "2027",
+      "checked": "2026-12-05",
+      "facts": ["sup", "surfski", "oc1", "oc2"]
+    }
+  ]
+}

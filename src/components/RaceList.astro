@@ -48,6 +48,7 @@ const groups = Map.groupBy(
                   ·{' '}
                   {r.start ? (
                     <>
+                      {r.dateIsWeekend && 'Weekend of '}
                       <time datetime={r.start}>{displayDate(r.start)}</time>
                       {r.end && r.end !== r.start && (
                         <>
@@ -146,9 +147,13 @@ const groups = Map.groupBy(
                         )
                         .map((s) => (
                           <li>
-                            <a href={s.url}>
-                              {r.name} {s.role} source
-                            </a>
+                            {s.url ? (
+                              <a href={s.url}>
+                                {r.name} {s.role} source
+                              </a>
+                            ) : (
+                              <span>{s.description}</span>
+                            )}
                           </li>
                         ))}
                     </ul>
