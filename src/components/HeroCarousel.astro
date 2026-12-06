@@ -26,8 +26,6 @@ const slides = await Promise.all(
         getImage({
           src: image,
           width,
-          height: (width * 3) / 4,
-          fit: 'cover',
           format: 'webp',
           quality: 80,
         }),
@@ -57,17 +55,20 @@ const first = slides[0];
         class={styles.carouselPhoto}
         src={first.src}
         srcset={first.srcset}
-        sizes="(min-width: 1200px) 610px, (min-width: 768px) 55vw, 100vw"
+        sizes="(min-width: 1320px) 1200px, 92vw"
         alt={first.alt}
-        width="1200"
-        height="900"
+        width={image.width}
+        height={image.height}
         loading="eager"
         fetchpriority="high"
         decoding="async"
         draggable="false"
       />
     </div>
-    <div class={styles.carouselControls}>
+    <div class:list={[styles.carouselControls, 'photo-legend']}>
+      <p data-caption aria-hidden="true">
+        {first.alt}
+      </p>
       <div data-controls hidden>
         <button type="button" data-previous aria-label="Previous photo">
           <span aria-hidden="true">←</span>

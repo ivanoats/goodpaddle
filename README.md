@@ -23,7 +23,7 @@ Astro writes deployable files to `dist/`. Panda extracts styles from literal cal
 
 The homepage keeps the Markdown hero as its first photo and selects five different photos from the gallery on each page load. Navigation uses buttons, keyboard arrows while a control is focused, or horizontal swipes. There is no autoplay or animation. Only viewed photos download; without JavaScript the lead photo remains visible.
 
-Original gallery photos live in `src/assets/fullsize/`. Run `npm run images:optimize` to regenerate the 1200 × 900 WebP crops in `src/assets/optimized/`. Source filenames, output names, alt text, and normalized crop centers are in `src/assets/carousel-photos.json`. Adjust a photo's `focus` coordinates (0–1 across and down) to move its crop. The script preserves originals and removes metadata from the outputs. Astro generates 480, 800, and 1200 pixel responsive variants during the build. Commit the optimized images so deployment does not need to regenerate crops.
+Original gallery photos live in `src/assets/fullsize/`. Run `npm run images:optimize` to regenerate the WebP files in `src/assets/optimized/` and commit the results. The script respects camera orientation, keeps the original framing, resizes to a maximum width of 1200 pixels, and strips metadata. Source filenames, output names, and alt text live in `src/assets/carousel-photos.json`. Astro generates responsive variants during the build. The carousel fits each full photograph inside a stable frame so the controls stay in place as you browse.
 
 ## Writing pages
 
