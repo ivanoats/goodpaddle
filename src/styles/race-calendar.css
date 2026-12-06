@@ -222,6 +222,11 @@
 .local-races h2 {
   font-size: 1.4rem;
 }
+.local-races section + section {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--colors-border);
+  padding-top: 1.5rem;
+}
 .season-status {
   color: var(--colors-accent);
   margin: 1.35rem 0 0.45rem;
