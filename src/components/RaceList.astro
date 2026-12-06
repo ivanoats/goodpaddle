@@ -118,7 +118,9 @@ const groups = Map.groupBy(
                     <span class="visually-hidden"> for {r.name}</span>
                   </summary>
                   <div class="entry-details">
-                    {r.entryNotes?.map((note) => <p>{note}</p>)}
+                    {r.entryNotes?.map((note) => (
+                      <p>{note}</p>
+                    ))}
                     {r.launch && <p>{r.launch}</p>}
                     <p>
                       Organized by{' '}
