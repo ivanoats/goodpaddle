@@ -2,8 +2,8 @@
 import { getCollection } from 'astro:content';
 import Site from '../../../layouts/Site.astro';
 import { calendar, displayDate } from '../../../lib/races';
-import mapScript from 'maplibre-gl/dist/maplibre-gl.js?url';
-import mapStyles from 'maplibre-gl/dist/maplibre-gl.css?url';
+import { version } from 'maplibre-gl/package.json';
+const mapAssets = '/maplibre/' + version + '/';
 import { basemaps } from '../../../scripts/basemaps';
 const races = await getCollection('races');
 const venues = new Map(
@@ -78,7 +78,15 @@ const waters = [...new Set(rows.flatMap((row) => row.waters))].sort();
         </select>
       </label>
     </div>
-    <div id="race-map" role="region" aria-label="Race venues" hidden></div>
+    <div
+      data-module={
+        rows.some((r) => r.venue) ? mapAssets + 'maplibre-gl.mjs' : undefined
+      }
+      id="race-map"
+      role="region"
+      aria-label="Race venues"
+      hidden
+    ></div>
     <p id="map-status" role="status"></p>
     <section id="race-list" tabindex="-1">
       <h2>Race list</h2>
@@ -137,8 +145,7 @@ const waters = [...new Set(rows.flatMap((row) => row.waters))].sort();
   </article>
   {rows.some((r) => r.venue) && (
     <>
-      <link rel="stylesheet" href={mapStyles} />
-      <script is:inline src={mapScript}></script>
+      <link rel="stylesheet" href={mapAssets + 'maplibre-gl.css'} />
     </>
   )}
   <script>

@@ -1,26 +1,39 @@
-import type maplibregl from 'maplibre-gl';
+import type * as maplibregl from 'maplibre-gl';
 import { basemaps, type BasemapId } from './basemaps';
 
-function initialize() {
-  const controls = document.querySelector<HTMLElement>('#map-controls')!;
-  const container = document.querySelector<HTMLElement>('#race-map')!;
-  const status = document.querySelector<HTMLElement>('#map-status')!;
-  const water = document.querySelector<HTMLSelectElement>('#waterway')!;
-  const style = document.querySelector<HTMLSelectElement>('#basemap')!;
-  const selection = document.querySelector<HTMLElement>('#venue-selection')!;
+function element<T extends HTMLElement>(selector: string): T {
+  const found = document.querySelector<T>(selector);
+  if (!found) throw new Error(`Missing race map control ${selector}`);
+  return found;
+}
+async function initialize() {
+  const controls = element<HTMLElement>('#map-controls');
+  const container = element<HTMLElement>('#race-map');
+  const status = element<HTMLElement>('#map-status');
+  const water = element<HTMLSelectElement>('#waterway');
+  const style = element<HTMLSelectElement>('#basemap');
+  const selection = element<HTMLElement>('#venue-selection');
+  const selectionName = element<HTMLElement>('#venue-selection strong');
+  const resetVenue = element<HTMLButtonElement>('#venue-selection button');
   const entries = Array.from(
     document.querySelectorAll<HTMLElement>('#race-list li[data-waters]'),
   ).map((el) => ({
     el,
-    waters: JSON.parse(el.dataset.waters!) as string[],
-    venue: el.dataset.venue,
+    waters: JSON.parse(el.dataset.waters ?? '[]') as string[],
+    venue: el.dataset.venue ?? '',
   }));
   const groups = Map.groupBy(
     entries.filter((e) => e.venue),
-    (e) => e.venue!,
+    (e) => e.venue,
   );
-  const library = (window as Window & { maplibregl?: typeof maplibregl })
-    .maplibregl;
+  let library: typeof maplibregl | undefined;
+  if (container.dataset.module) {
+    try {
+      library = await import(/* @vite-ignore */ container.dataset.module);
+    } catch {
+      status.textContent = 'Map could not load. Use the race list below.';
+    }
+  }
   let map: maplibregl.Map | undefined;
   const markers: maplibregl.Marker[] = [];
   controls.hidden = false;
@@ -68,8 +81,8 @@ function initialize() {
     const requested = params.get('venue');
     const venue = matches.find((e) => e.venue === requested)?.venue;
     selection.hidden = !venue;
-    selection.querySelector('strong')!.textContent = venue
-      ? groups.get(venue)![0].el.dataset.name!
+    selectionName.textContent = venue
+      ? (groups.get(venue)?.[0].el.dataset.name ?? '')
       : '';
     for (const e of entries)
       e.el.hidden = !matches.includes(e) || Boolean(venue && e.venue !== venue);
@@ -80,7 +93,8 @@ function initialize() {
       const visible = group.filter((e) => matches.includes(e));
       if (!visible.length) continue;
       const { name, point } = group[0].el.dataset;
-      const coords = JSON.parse(point!) as [number, number];
+      if (!point || !name) continue;
+      const coords = JSON.parse(point) as [number, number];
       const labels = [...new Set(visible.map((e) => e.el.dataset.precision))];
       const marker = document.createElement('button');
       marker.type = 'button';
@@ -91,11 +105,11 @@ function initialize() {
           : labels[0] === 'Organizer-confirmed launch'
             ? '✓'
             : '≈';
-      marker.setAttribute('aria-label', name + ' · ' + labels.join(' / '));
-      marker.title = marker.getAttribute('aria-label')!;
+      marker.title = `${name} · ${labels.join(' / ')}`;
+      marker.setAttribute('aria-label', marker.title);
       marker.addEventListener('click', () => {
         navigate(water.value, id);
-        selection.querySelector('button')!.focus();
+        resetVenue.focus();
       });
       markers.push(
         new library.Marker({ element: marker }).setLngLat(coords).addTo(map),
@@ -113,9 +127,9 @@ function initialize() {
   style.onchange = () => {
     container.dataset.ready = 'false';
     status.textContent = '';
-    map?.setStyle(basemaps[style.value as BasemapId].style);
+    map?.setStyle(basemaps[style.value as BasemapId].style, { diff: false });
   };
-  selection.querySelector('button')!.onclick = () => {
+  resetVenue.onclick = () => {
     navigate(water.value, '');
     water.focus();
   };
@@ -125,8 +139,8 @@ function initialize() {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
         return;
       event.preventDefault();
-      navigate(water.value, e.venue!);
-      selection.querySelector('button')!.focus();
+      navigate(water.value, e.venue);
+      resetVenue.focus();
     });
   }
   window.addEventListener('popstate', render);

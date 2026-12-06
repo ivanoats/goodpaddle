@@ -38,7 +38,7 @@ Run the repository's `npm run verify` before release. Use the preview to follow 
 
 The map reads venue records in `src/content/venues/`. Link an occurrence using `venueId`. Its optional `waterways` add to the venue's waterways and also work for an unmapped race. For a confirmed launch, set `confirmedLaunch.venueId` and `confirmedLaunch.source`, then record the same URL with the current edition, checked date, organizer or registration role, and the `launch` fact in that occurrence's sources. Review each round separately.
 
-Use ordinary post frontmatter plus the following fields for an approved story. Quote editions so authors can use season names as well as years. For a series, replace the subject with `{ kind: series, id: pnworca-winter-series, editions: ["2027"] }`. Add an optional `story.results` URL for the matching PaddleRace page after checking it. Draft posts are omitted from the site. Keep private submissions and contributor contact information outside the repository.
+Use ordinary post frontmatter plus the following fields for an approved story. Quote editions so authors can use season names as well as years. For a series, replace the subject with `{ kind: series, id: pnworca-winter-series, editions: ["2027"] }`. For a retrospective that spans seasons outside the calendar, use a reviewed series ID from `src/data/race-series.json` and a `period` in place of `editions`. The organizer link and story stay available between seasons. Add an optional `story.results` URL for the matching PaddleRace page after checking it. Draft posts are omitted from the site. Keep private submissions and contributor contact information outside the repository.
 
 ```yaml
 story:

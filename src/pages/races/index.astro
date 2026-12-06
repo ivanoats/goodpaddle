@@ -7,6 +7,9 @@ import photo from '../../assets/optimized/group-paddle.webp';
 import { calendar, displayDate, localDay } from '../../lib/races';
 import { ballard, eventGraph } from '../../lib/race-feeds';
 import '../../styles/race-calendar.css';
+import { knownSeries } from '../../lib/story-races';
+import { publishedPosts } from '../../lib/content';
+const posts = publishedPosts(await getCollection('posts'));
 const at = new Date(process.env.CALENDAR_BUILD_AT ?? Date.now());
 const asOf = localDay(at, ballard.zone);
 const races = await getCollection('races');
@@ -110,6 +113,29 @@ const structured = JSON.stringify(eventGraph(races, pageBase)).replace(
           <p>October through April · Seattle</p>
           <p class="weekly-route">{ballard.description}</p>
         </section>
+        {Array.from(knownSeries, ([id, series]) => {
+          const stories = posts.filter(
+            ({ entry }) =>
+              entry.data.story?.subject.kind === 'series' &&
+              entry.data.story.subject.id === id,
+          );
+          return (
+            stories.length > 0 && (
+              <section id={'series-' + id}>
+                <h3>{series.name}</h3>
+                <p>
+                  <a href={series.url}>Club race information</a>
+                </p>
+                {stories.map((s) => (
+                  <p>
+                    <a href={s.path}>{s.entry.data.title}</a> ·{' '}
+                    {s.entry.data.story?.byline}
+                  </p>
+                ))}
+              </section>
+            )
+          );
+        })}
         <section>
           <h3 id="willamette-park-weekly-race">
             <a href="#willamette-park-weekly-race">

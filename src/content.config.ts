@@ -72,7 +72,8 @@ export const collections = {
             z.strictObject({
               kind: z.literal('series'),
               id: z.string(),
-              editions: z.array(z.string()).min(1),
+              editions: z.array(z.string()).min(1).optional(),
+              period: z.string().trim().min(1).optional(),
             }),
           ]),
           results: z
