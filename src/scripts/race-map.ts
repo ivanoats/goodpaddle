@@ -1,4 +1,4 @@
-import type * as maplibregl from 'maplibre-gl';
+import type { Map as RaceMap, Marker } from 'maplibre-gl';
 import { basemaps, type BasemapId } from './basemaps';
 
 function element<T extends HTMLElement>(selector: string): T {
@@ -26,7 +26,7 @@ async function initialize() {
     entries.filter((e) => e.venue),
     (e) => e.venue,
   );
-  let library: typeof maplibregl | undefined;
+  let library: typeof import('maplibre-gl') | undefined;
   if (container.dataset.module) {
     try {
       library = await import(/* @vite-ignore */ container.dataset.module);
@@ -34,8 +34,8 @@ async function initialize() {
       status.textContent = 'Map could not load. Use the race list below.';
     }
   }
-  let map: maplibregl.Map | undefined;
-  const markers: maplibregl.Marker[] = [];
+  let map: RaceMap | undefined;
+  const markers: Marker[] = [];
   controls.hidden = false;
   if (library && groups.size) {
     container.hidden = false;
@@ -86,6 +86,9 @@ async function initialize() {
       : '';
     for (const e of entries)
       e.el.hidden = !matches.includes(e) || Boolean(venue && e.venue !== venue);
+    renderMarkers(matches, venue);
+  }
+  function renderMarkers(matches: typeof entries, venue: string | undefined) {
     if (!library || !map) return;
     for (const m of markers.splice(0)) m.remove();
     const bounds = new library.LngLatBounds();
@@ -99,12 +102,9 @@ async function initialize() {
       const marker = document.createElement('button');
       marker.type = 'button';
       marker.className = 'venue-pin';
-      marker.textContent =
-        labels.length > 1
-          ? '◐'
-          : labels[0] === 'Organizer-confirmed launch'
-            ? '✓'
-            : '≈';
+      const singleSymbol =
+        labels[0] === 'Organizer-confirmed launch' ? '✓' : '≈';
+      marker.textContent = labels.length > 1 ? '◐' : singleSymbol;
       marker.title = `${name} · ${labels.join(' / ')}`;
       marker.setAttribute('aria-label', marker.title);
       marker.addEventListener('click', () => {
@@ -146,4 +146,4 @@ async function initialize() {
   window.addEventListener('popstate', render);
   render();
 }
-initialize();
+await initialize();

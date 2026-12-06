@@ -113,18 +113,17 @@ test('race and series stories link back to their approved editions', async () =>
       },
     })) {
       await writeFile(
-        join(dir, 'src/content/posts', slug + '.md'),
+        join(dir, 'src/content/posts', `${slug}.md`),
         [
           '---',
-          'title: ' + slug,
+          `title: ${slug}`,
           'description: Editorial test fixture',
           'published: 2026-12-06',
-          'story: ' +
-            JSON.stringify({
-              byline: 'Fixture paddler',
-              subject,
-              results: 'https://pnw.paddlerace.org/',
-            }),
+          `story: ${JSON.stringify({
+            byline: 'Fixture paddler',
+            subject,
+            results: 'https://pnw.paddlerace.org/',
+          })}`,
           '---',
           'A story in the test fixture.',
         ].join('\n'),
