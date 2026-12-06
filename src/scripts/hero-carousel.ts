@@ -57,7 +57,6 @@ class HeroCarousel extends HTMLElement {
         return;
       }
       if (currentRequest !== request) return;
-      slide.toggleAttribute('data-lead-photo', index === 0);
       image.alt = target.alt;
       if (caption) caption.textContent = target.alt;
       image.srcset = target.srcset;

@@ -129,10 +129,10 @@ export const carousel = css({ display: 'block', minWidth: '0' });
 export const carouselPhoto = css({
   display: 'block',
   width: '100%',
-  height: 'auto',
-  aspectRatio: { base: '4 / 3', md: '2.65 / 1' },
-  objectPosition: 'center',
-  objectFit: 'cover',
+  height: 'min(69svh, 58vw)',
+  minHeight: 'min(80vw, 18rem)',
+  objectFit: 'contain',
+  background: 'surface.200',
   touchAction: 'pan-y pinch-zoom',
   userSelect: 'none',
 });

@@ -127,9 +127,6 @@ footer > p {
   }
 }
 
-[data-lead-photo] img {
-  object-position: center 6%;
-}
 :where(a, button):active {
   text-decoration: underline;
 }
