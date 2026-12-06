@@ -2,6 +2,8 @@
 
 Deliver the [race map](race-discovery-adr.md) first. The [paddler stories](paddler-race-stories-adr.md) can then link readers to the same stable race and series records. The existing [calendar decision](sup-race-calendar-adr.md) governs publication and updates to race occurrences.
 
+The [submission intake decision](submission-intake-adr.md) adds private venue and story forms. Editors verify venue leads before linking them to an occurrence and agree on final copy with story contributors.
+
 ## 1. Model venues and review a Seattle pilot
 
 - Add a small reviewed venue collection alongside `src/content/races/`. Give each venue a stable ID, name, waterway IDs and, when known, a WGS84 point with a source link, record identifier where available, and date checked. Use distinct IDs for separate launches within a park. Source the general venue point separately if a park marker is needed.

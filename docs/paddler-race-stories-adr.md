@@ -12,7 +12,7 @@ Publish signed, editor-reviewed stories through GoodPaddle’s existing Markdown
 
 Invite a paddler to describe a moment they remember and, if they like, something they wish they had known before arriving. A first-timer might describe where they found the group at Shilshole. A regular might tell the story of their first and last Monday nights of the summer. A photo is optional. Publish it with permission, a credit and descriptive alt text.
 
-For the pilot, an editor accepts a draft directly from the paddler, agrees on the byline and final wording with them, and publishes through the existing post review workflow. Link the story from the related calendar entry or series grouping. On the story, show the edition or season prominently and link to the relevant calendar entry or upcoming rounds when available. Use organizer links for current launch instructions, dates and registration so a memory from an earlier season stays in context.
+For the pilot, an editor receives the draft through the [submission form or by email](submission-intake-adr.md), agrees on the byline and final wording with them, and publishes through the existing post review workflow. Link the story from the related calendar entry or series grouping. On the story, show the edition or season prominently and link to the relevant calendar entry or upcoming rounds when available. Use organizer links for current launch instructions, dates and registration so a memory from an earlier season stays in context.
 
 ## Relationship to PaddleRace
 
