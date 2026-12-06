@@ -96,17 +96,34 @@ const structured = JSON.stringify(eventGraph(races, pageBase)).replace(
       </section>
       <aside class="local-races" aria-labelledby="recurring-local-races">
         <h2 id="recurring-local-races">Recurring local races</h2>
-        <p class="season-status">
-          {inSeason ? 'In season' : 'Back in October'}
-        </p>
-        <h3 id={ballard.id}>
-          <a href={'#' + ballard.id}>{ballard.name}</a>
-        </h3>
-        <p class="weekly-time">
-          Sundays at <time datetime={ballard.time}>8:30 a.m.</time>
-        </p>
-        <p>October through April · Seattle</p>
-        <p class="weekly-route">{ballard.description}</p>
+        <section>
+          <p class="season-status">
+            {inSeason ? 'In season' : 'Back in October'}
+          </p>
+          <h3 id={ballard.id}>
+            <a href={'#' + ballard.id}>{ballard.name}</a>
+          </h3>
+          <p class="weekly-time">
+            Sundays at <time datetime={ballard.time}>8:30 a.m.</time>
+          </p>
+          <p>October through April · Seattle</p>
+          <p class="weekly-route">{ballard.description}</p>
+        </section>
+        <section>
+          <h3 id="willamette-park-weekly-race">
+            <a href="#willamette-park-weekly-race">
+              Willamette Park Weekly Race
+            </a>
+          </h3>
+          <p>Informal SUP race in Portland, OR, every Sunday.</p>
+          <p class="weekly-time">
+            Paddlers typically meet at <time datetime="09:00">9 a.m.</time> and
+            start at <time datetime="09:30">9:30 a.m.</time> Pacific.
+          </p>
+          <p class="weekly-route">
+            Distance and registration details are unknown.
+          </p>
+        </section>
       </aside>
     </div>
     {postponed.length > 0 && (
