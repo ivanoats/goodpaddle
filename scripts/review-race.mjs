@@ -22,7 +22,7 @@ function substantiveFields(race) {
   delete facts.verified;
   delete facts.discovered;
   facts.sources = race.sources.map((source) => {
-    const evidence = { ...source, url: normalizedSource(source.url) };
+    const evidence = { ...source, url: source.url ? normalizedSource(source.url) : undefined };
     delete evidence.checked;
     return evidence;
   });

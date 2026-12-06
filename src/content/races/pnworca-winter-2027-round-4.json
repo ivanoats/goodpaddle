@@ -14,21 +14,51 @@
   "round": "4",
   "editorialState": "approved",
   "discovered": "2026-11-25",
-  "verified": "2026-11-30",
+  "verified": "2026-12-05",
   "sources": [
     {
       "url": "https://www.bbop.us/race4",
       "role": "host",
       "edition": "2027",
       "checked": "2026-11-30",
-      "facts": ["race", "date"]
+      "facts": [
+        "race",
+        "date"
+      ]
     },
     {
       "url": "https://www.bbop.us/s-projects-side-by-side",
       "role": "host",
       "edition": "2027",
       "checked": "2026-11-30",
-      "facts": ["race", "place", "sup"]
+      "facts": [
+        "race",
+        "place",
+        "sup"
+      ]
+    },
+    {
+      "description": "PNWORCA 2027 Race Calendar graphic supplied by GoodPaddle editor; posted on Facebook by longstanding club race organizer.",
+      "role": "organizer",
+      "edition": "2027",
+      "checked": "2026-12-05",
+      "facts": [
+        "race",
+        "date",
+        "place"
+      ]
+    },
+    {
+      "description": "GoodPaddle editor confirms Winter Series eligibility for SUP, surfski, OC1 and OC2.",
+      "role": "editor",
+      "edition": "2027",
+      "checked": "2026-12-05",
+      "facts": [
+        "sup",
+        "surfski",
+        "oc1",
+        "oc2"
+      ]
     }
   ]
 }

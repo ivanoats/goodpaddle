@@ -7,8 +7,9 @@ const date = z.iso.date();
 const requiredFacts = ['race', 'date', 'place'] as const;
 const craftFacts = ['sup', 'kayak', 'surfski', 'oc1', 'oc2'] as const;
 const source = z.strictObject({
-  url,
-  role: z.enum(['organizer', 'host', 'registration', 'listing']),
+  url: url.optional(),
+  description: text.optional(),
+  role: z.enum(['organizer', 'host', 'registration', 'listing', 'editor']),
   edition: text,
   checked: date,
   facts: z
@@ -23,7 +24,7 @@ const source = z.strictObject({
       ]),
     )
     .min(1),
-});
+}).refine((s) => Boolean(s.url || s.description), 'Source needs a URL or documented provenance');
 
 export function raceId(filename: string) {
   if (
@@ -51,6 +52,7 @@ export const raceSchema = z
       'Expected an IANA time zone',
     ),
     start: date.optional(),
+    dateIsWeekend: z.boolean().optional(),
     end: date.optional(),
     startTime: z
       .string()
@@ -204,14 +206,14 @@ export function matchOccurrence(candidate: Occurrence, records: Occurrence[]) {
     return { kind: 'review' } as const;
   }
   const incoming = candidate.data;
-  const urls = new Set(incoming.sources.map((s) => normalizedSource(s.url)));
+  const urls = new Set(incoming.sources.flatMap((s) => s.url ? [normalizedSource(s.url)] : []));
   const possible = records.filter(
     ({ data: r }) =>
       sameEditionAndRound(r, incoming) &&
       normalize(r.organizer.name) === normalize(incoming.organizer.name) &&
       normalize(r.locality) === normalize(incoming.locality) &&
       (normalize(r.name) === normalize(incoming.name) ||
-        r.sources.some((s) => urls.has(normalizedSource(s.url)))),
+        r.sources.some((s) => s.url && urls.has(normalizedSource(s.url)))),
   );
   return possible.length
     ? ({ kind: 'review' } as const)
