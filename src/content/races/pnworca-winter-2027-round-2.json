@@ -6,7 +6,7 @@
     "url": "https://pnworca.org/"
   },
   "locality": "Vancouver, BC",
-  "venue": "Venue not announced",
+  "venue": "Jericho Beach",
   "timeZone": "America/Vancouver",
   "start": "2027-01-16",
   "dateIsWeekend": true,
@@ -38,6 +38,15 @@
         "surfski",
         "oc1",
         "oc2"
+      ]
+    },
+    {
+      "description": "GoodPaddle editor confirms Jericho Beach as the venue.",
+      "role": "editor",
+      "edition": "2027",
+      "checked": "2026-12-05",
+      "facts": [
+        "place"
       ]
     }
   ]
