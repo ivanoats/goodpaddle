@@ -11,3 +11,5 @@ public/verdant-theme-toggle.js
 .env.*
 !.env.example
 tmp/
+
+.hallmark/

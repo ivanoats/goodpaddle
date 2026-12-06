@@ -1,6 +1,6 @@
 .race-calendar {
-  --sea: #113e49;
-  --foam: #dcf4e5;
+  --sea: var(--journal-sea);
+  --foam: var(--journal-foam);
   --ink: var(--colors-ink);
   --muted: var(--colors-ink-muted);
   color: var(--ink);
@@ -8,31 +8,32 @@
   overflow-wrap: anywhere;
 }
 .race-mast {
-  background: var(--sea);
-  color: white;
+  border-bottom: 1px solid var(--colors-border);
+  padding-bottom: clamp(1.5rem, 4vw, 3rem);
+  gap: clamp(1.25rem, 4vw, 4rem);
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-radius: 1rem;
-  overflow: hidden;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
 }
 .mast-copy {
-  padding: clamp(1.5rem, 4vw, 3.75rem);
+  padding-block: 1rem;
   align-self: center;
 }
 .mast-copy h1 {
   font-size: clamp(2.7rem, 5.6vw, 5.1rem);
-  font-weight: 740;
+  font-family: var(--journal-display);
+  font-weight: 400;
   line-height: 0.98;
   letter-spacing: -0.055em;
   max-width: 12ch;
 }
 .mast-copy h1 span {
   display: block;
-  color: var(--foam);
-  font-size: 1rem;
-  font-weight: 620;
-  letter-spacing: 0.025em;
-  margin-bottom: 1.3rem;
+  color: var(--muted);
+  font-family: var(--journal-display);
+  font-size: clamp(1.55rem, 3vw, 2.7rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  margin-bottom: 0.35rem;
 }
 .mast-copy p {
   max-width: 38ch;
@@ -56,7 +57,7 @@
 }
 .feed-links a {
   font-weight: 650;
-  color: white;
+  color: var(--colors-accent);
   font-size: 0.95rem;
   text-underline-offset: 0.22em;
 }
@@ -64,14 +65,14 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  background: var(--foam);
-  border-radius: 2rem;
+  background: var(--sea);
+  border-radius: 0.2rem;
   padding: 0.6rem 1.1rem;
-  color: var(--sea);
+  color: var(--foam);
   text-decoration: none;
 }
 .feed-links a:focus-visible {
-  outline: 3px solid white;
+  outline: 3px solid var(--colors-focus-ring);
   outline-offset: 3px;
 }
 .calendar-grid {
@@ -90,7 +91,8 @@
 .race-calendar h2 {
   font-size: clamp(1.65rem, 3.2vw, 2.45rem);
   line-height: 1.1;
-  font-weight: 680;
+  font-family: var(--journal-display);
+  font-weight: 400;
   letter-spacing: -0.045em;
 }
 .season-heading p,
@@ -105,7 +107,7 @@
 }
 .month-links a {
   border: 1px solid var(--colors-border);
-  border-radius: 2rem;
+  border-radius: 0;
   padding: 0.25rem 0.65rem;
   color: var(--ink);
   font-size: 0.88rem;
@@ -214,9 +216,8 @@
 }
 .local-races {
   align-self: start;
-  background: var(--colors-surface-100);
   border-top: 0.35rem solid var(--colors-accent);
-  border-radius: 0 0 0.7rem 0.7rem;
+  background: var(--colors-surface-200);
   padding: clamp(1.1rem, 2.2vw, 1.9rem);
 }
 .local-races h2 {

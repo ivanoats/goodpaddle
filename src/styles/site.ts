@@ -1,6 +1,9 @@
 import { css } from '../../styled-system/css';
 import { container } from '../../styled-system/patterns';
-export const shell = container({ maxWidth: '1200px' });
+export const shell = container({
+  maxWidth: '1320px',
+  px: 'clamp(1rem, 4vw, 4rem)',
+});
 export const header = css({
   display: 'flex',
   flexWrap: 'wrap',
@@ -16,7 +19,7 @@ export const brand = css({
   alignItems: 'center',
   gap: '0.12em',
   whiteSpace: 'nowrap',
-  fontSize: 'displayMd',
+  fontSize: 'clamp(1.5rem, 3vw, 2rem)',
   fontWeight: '700',
   textDecoration: 'none',
   color: 'ink',
@@ -31,32 +34,26 @@ export const nav = css({
 });
 export const hero = css({
   display: 'grid',
-  gridTemplateColumns: { base: '1fr', md: '0.9fr 1.1fr' },
-  gap: { base: '8', md: '12' },
-  alignItems: 'center',
-  py: { base: '12', md: '24' },
+  gridTemplateColumns: 'minmax(0, 1fr)',
+  gap: '6',
+  pt: 'clamp(2rem, 5vw, 4rem)',
 });
-export const eyebrow = css({
-  color: 'accent',
-  textTransform: 'uppercase',
-  letterSpacing: '0.12em',
-  fontSize: 'label',
-  fontWeight: '700',
-  mb: '6',
-});
+export const eyebrow = css({ color: 'ink.muted', fontSize: 'bodySm' });
 export const title = css({
-  fontSize: { base: '3rem', md: '4.5rem' },
-  lineHeight: '1.05',
+  fontFamily: 'var(--journal-display)',
+  fontSize: 'clamp(3rem, 7.5vw, 7rem)',
+  lineHeight: '0.98',
   letterSpacing: '-0.055em',
-  fontWeight: '650',
-  maxWidth: '14ch',
+  fontWeight: '400',
+  minWidth: '0',
+  overflowWrap: 'break-word',
   textWrap: 'balance',
 });
 export const intro = css({
   color: 'ink.muted',
-  fontSize: 'displaySm',
-  mt: '6',
-  maxWidth: '40ch',
+  fontSize: 'clamp(1rem, 1.7vw, 1.35rem)',
+  lineHeight: '1.45',
+  maxWidth: '42ch',
 });
 export const photo = css({
   width: '100%',
@@ -121,16 +118,21 @@ export const theme = css({
   },
 });
 
-export const pageHeader = css({ py: '12' });
+export const pageHeader = css({
+  py: 'clamp(3rem, 8vw, 7rem)',
+  borderBottomWidth: '1px',
+  borderColor: 'border',
+  '& p': { mt: '5' },
+});
 
 export const carousel = css({ display: 'block', minWidth: '0' });
 export const carouselPhoto = css({
   display: 'block',
   width: '100%',
   height: 'auto',
-  aspectRatio: '4 / 3',
+  aspectRatio: { base: '4 / 3', md: '2.65 / 1' },
+  objectPosition: 'center',
   objectFit: 'cover',
-  borderRadius: 'lg',
   touchAction: 'pan-y pinch-zoom',
   userSelect: 'none',
 });

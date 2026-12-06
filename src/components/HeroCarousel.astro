@@ -49,6 +49,7 @@ const first = slides[0];
   <section aria-label="Paddle photos" aria-roledescription="carousel">
     <div
       data-slide
+      data-lead-photo
       role="group"
       aria-roledescription="slide"
       aria-label="1 of 1"
@@ -57,7 +58,7 @@ const first = slides[0];
         class={styles.carouselPhoto}
         src={first.src}
         srcset={first.srcset}
-        sizes="(min-width: 1200px) 610px, (min-width: 768px) 55vw, 100vw"
+        sizes="(min-width: 1320px) 1200px, 92vw"
         alt={first.alt}
         width="1200"
         height="900"
@@ -67,7 +68,10 @@ const first = slides[0];
         draggable="false"
       />
     </div>
-    <div class={styles.carouselControls}>
+    <div class:list={[styles.carouselControls, 'photo-legend']}>
+      <p data-caption aria-hidden="true">
+        {first.alt}
+      </p>
       <div data-controls hidden>
         <button type="button" data-previous aria-label="Previous photo">
           <span aria-hidden="true">←</span>

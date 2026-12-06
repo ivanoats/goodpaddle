@@ -13,6 +13,7 @@ class HeroCarousel extends HTMLElement {
     const image = this.querySelector('img');
     const slide = this.querySelector<HTMLElement>('[data-slide]');
     const controls = this.querySelector<HTMLElement>('[data-controls]');
+    const caption = this.querySelector('[data-caption]');
     const counter = this.querySelector<HTMLElement>('[data-counter]');
     const announcement = this.querySelector<HTMLElement>('[data-announcement]');
     const previous = this.querySelector('[data-previous]');
@@ -56,7 +57,9 @@ class HeroCarousel extends HTMLElement {
         return;
       }
       if (currentRequest !== request) return;
+      slide.toggleAttribute('data-lead-photo', index === 0);
       image.alt = target.alt;
+      if (caption) caption.textContent = target.alt;
       image.srcset = target.srcset;
       image.src = target.src;
       updatePosition();
