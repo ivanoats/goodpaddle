@@ -41,7 +41,20 @@ test('calendar publishes reviewed occurrences through the installed Astro loader
     assert.equal(document('a[href="https://example.org/entry"]').length, 1);
     assert.doesNotMatch(html, /Unpublished fixture/);
     const sitemap = await readFile(join(dir, 'dist/sitemap-0.xml'), 'utf8');
-    assert.equal(sitemap.match(/\/races\//g)?.length, 1);
+    const racePaths = load(sitemap, { xmlMode: true })('loc')
+      .map((_, loc) => new URL(loc.children[0].data).pathname)
+      .get()
+      .filter((path) => path.startsWith('/races/'));
+    assert.deepEqual(racePaths.sort(), ['/races/', '/races/submit/']);
+    const intake = load(
+      await readFile(join(dir, 'dist/races/submit/index.html'), 'utf8'),
+    );
+    assert.deepEqual(
+      intake('form[method="post"][data-netlify="true"]')
+        .map((_, form) => form.attribs.name)
+        .get(),
+      ['race-venue', 'race-story'],
+    );
     assert.doesNotMatch(sitemap, /pending/);
     const source = JSON.parse(await readFile(race('bay.json'), 'utf8'));
     await writeFile(
