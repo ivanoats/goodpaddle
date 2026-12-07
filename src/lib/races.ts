@@ -4,6 +4,7 @@ const text = z.string().trim().min(1);
 const url = z.url({ protocol: /^https?$/ });
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const date = z.iso.date();
+const editionYear = /^\d{4}$/;
 const requiredFacts = ['race', 'date', 'place'] as const;
 const craftFacts = ['sup', 'kayak', 'surfski', 'oc1', 'oc2'] as const;
 const source = z
@@ -57,7 +58,7 @@ export const raceSchema = z
     venueId: z.string().regex(slug).optional(),
     waterways: z.array(text).optional(),
     priorVenue: z
-      .strictObject({ edition: z.string().regex(/^\d{4}$/), source: url })
+      .strictObject({ edition: z.string().regex(editionYear), source: url })
       .optional(),
     confirmedLaunch: z
       .strictObject({ venueId: z.string().regex(slug), source: url })
@@ -134,7 +135,8 @@ export const raceSchema = z
       r.priorVenue &&
       (!r.venueId ||
         r.confirmedLaunch ||
-        Number(r.priorVenue.edition) >= Number(r.edition))
+        !editionYear.test(r.edition) ||
+        r.priorVenue.edition >= r.edition)
     )
       issue('A prior venue needs a mapped venue and an earlier edition');
     if (r.end && (!r.start || r.end < r.start)) issue('Invalid inclusive end');

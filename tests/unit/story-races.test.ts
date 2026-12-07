@@ -54,3 +54,21 @@ it('requires edition-specific launch evidence and a matching venue', () => {
     expect(raceSchema.safeParse({ ...record, ...change }).success).toBe(false);
   }
 });
+
+it('requires comparable four-digit years only when using a prior venue', () => {
+  for (const edition of ['2027', '2026', '2025', '2027/28']) {
+    const race = {
+      ...base,
+      edition,
+      sources: base.sources.map((s) => ({ ...s, edition })),
+    };
+    expect(raceSchema.safeParse(race).success).toBe(true);
+    expect(
+      raceSchema.safeParse({
+        ...race,
+        venueId: 'shore',
+        priorVenue: { edition: '2026', source: 'https://example.org/2026' },
+      }).success,
+    ).toBe(edition === '2027');
+  }
+});
