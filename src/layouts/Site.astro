@@ -8,16 +8,19 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  canonicalPath?: string;
 }
-const { title, description, noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  noindex = false,
+  canonicalPath = Astro.url.pathname,
+} = Astro.props;
 const links = navigation(await getCollection('pages'));
 links.push({ label: 'Races', path: '/races/' });
 if (publishedPosts(await getCollection('posts')).length)
   links.push({ label: 'Blog', path: '/blog/' });
-const canonical = new URL(
-  noindex ? '/404.html' : Astro.url.pathname,
-  Astro.site,
-);
+const canonical = new URL(canonicalPath, Astro.site);
 ---
 
 <!doctype html>
