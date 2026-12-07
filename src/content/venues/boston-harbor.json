@@ -1,0 +1,7 @@
+{
+  "name": "Boston Harbor Marina",
+  "waterways": ["Budd Inlet", "Dana Passage"],
+  "point": [-122.90528, 47.13988],
+  "source": "https://apps.ecology.wa.gov/separ/Main/SEPA/Record.aspx?SEPANumber=202301467",
+  "checked": "2026-12-06"
+}

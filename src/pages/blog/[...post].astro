@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import { publishedPosts } from '../../lib/content';
+import { knownSeries, storyRaces } from '../../lib/story-races';
 import Site from '../../layouts/Site.astro';
 import * as styles from '../../styles/site';
 export async function getStaticPaths() {
@@ -22,6 +23,10 @@ interface Props {
 }
 const { posts, entry } = Astro.props;
 const rendered = entry ? await render(entry) : undefined;
+const story = entry?.data.story;
+const series =
+  story?.subject.kind === 'series' && knownSeries.get(story.subject.id);
+const related = story ? storyRaces(story, await getCollection('races')) : [];
 const Content = rendered?.Content;
 ---
 
@@ -41,6 +46,14 @@ const Content = rendered?.Content;
         })}
       </time>
     )}
+    {story && (
+      <p>
+        By {story.byline} ·{' '}
+        {story.subject.kind === 'race'
+          ? story.subject.edition
+          : (story.subject.period ?? story.subject.editions?.join(', '))}
+      </p>
+    )}
     {Content ? (
       <Content />
     ) : (
@@ -52,6 +65,34 @@ const Content = rendered?.Content;
           </li>
         ))}
       </ul>
+    )}
+    {story && (
+      <section>
+        <h2>Race details</h2>
+        {series && (
+          <p>
+            <a href={series.url}>{series.name} at the club</a> ·{' '}
+            <a href={'/races/#series-' + story.subject.id}>
+              Series on Good Paddle
+            </a>
+          </p>
+        )}
+        <ul>
+          {related.map((r) => (
+            <li>
+              <a href={'/races/#' + r.id}>{r.data.name}</a>
+            </li>
+          ))}
+        </ul>
+        {story.results && (
+          <a href={story.results}>
+            {story.subject.kind === 'race'
+              ? 'Race results'
+              : 'Series standings'}{' '}
+            on PaddleRace
+          </a>
+        )}
+      </section>
     )}
   </article>
 </Site>

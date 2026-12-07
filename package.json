@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "npm run prepare:styles && astro dev",
     "start": "npm run dev",
-    "prepare:styles": "panda codegen && node scripts/copy-theme.mjs",
+    "prepare:styles": "panda codegen && node scripts/copy-theme.mjs && node scripts/prepare-map.mjs",
     "build": "npm run prepare:styles && astro build",
     "preview": "astro preview",
     "check": "npm run prepare:styles && astro check",
@@ -64,5 +64,8 @@
   "type": "module",
   "engines": {
     "node": ">=24 <27"
+  },
+  "dependencies": {
+    "maplibre-gl": "6.21.0"
   }
 }

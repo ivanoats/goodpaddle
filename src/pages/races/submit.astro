@@ -1,0 +1,126 @@
+---
+import Site from '../../layouts/Site.astro';
+---
+
+<Site
+  title="Contribute to Good Paddle"
+  description="Suggest a paddle race venue or share a story from a race or series."
+>
+  <article class="contribute">
+    <h1>Contribute to Good Paddle</h1>
+    <p>
+      <a href="#venue">Suggest a venue</a> or{' '}
+      <a href="#story">share a race story</a>. An editor reviews each
+      submission. Your email stays private.
+    </p>
+    <section aria-labelledby="venue">
+      <h2 id="venue">Suggest a venue</h2>
+      <form
+        name="race-venue"
+        method="post"
+        data-netlify="true"
+        data-netlify-honeypot="website"
+      >
+        <label>
+          Venue name <input name="venue" required maxlength="200" />
+        </label>
+        <label>
+          Waterway and town <input name="location" required maxlength="240" />
+        </label>
+        <label>
+          Which race or series uses this venue?{' '}
+          <textarea
+            name="details"
+            required
+            rows="4"
+            maxlength="5000"
+          ></textarea>
+        </label>
+        <label>
+          Organizer’s launch instructions (optional URL){' '}
+          <input name="source" type="url" />
+        </label>
+        <label>
+          Your email (optional){' '}
+          <input name="email" type="email" autocomplete="email" />
+        </label>
+        <p hidden>
+          <label>
+            Leave blank <input name="website" />
+          </label>
+        </p>
+        <button type="submit">Send venue suggestion</button>
+      </form>
+    </section>
+    <section aria-labelledby="story">
+      <h2 id="story">Share a race story</h2>
+      <p>
+        Tell us about one race or a whole series. We’ll check the wording and
+        byline with you before publication.
+      </p>
+      <form
+        name="race-story"
+        method="post"
+        data-netlify="true"
+        data-netlify-honeypot="website"
+      >
+        <label>
+          Race or series and season{' '}
+          <input name="subject" required maxlength="240" />
+        </label>
+        <label>
+          Your story{' '}
+          <textarea name="story" required rows="8" maxlength="30000"></textarea>
+        </label>
+        <label>
+          Preferred byline <input name="byline" required maxlength="150" />
+        </label>
+        <label>
+          Your email{' '}
+          <input name="email" type="email" autocomplete="email" required />
+        </label>
+        <p hidden>
+          <label>
+            Leave blank <input name="website" />
+          </label>
+        </p>
+        <button type="submit">Send story for review</button>
+      </form>
+    </section>
+    <p>
+      Prefer email?{' '}
+      <a href="mailto:shaka@goodpaddle.com">Write to Good Paddle</a>.
+    </p>
+  </article>
+</Site>
+<style>
+  .contribute {
+    max-width: 42rem;
+    margin: 2rem auto;
+    padding-inline: 1rem;
+  }
+  section {
+    margin-block: 2rem;
+  }
+  form,
+  form label {
+    display: grid;
+    gap: 0.4rem;
+  }
+  form {
+    gap: 1rem;
+    margin-block: 1rem;
+  }
+  input,
+  textarea,
+  button {
+    padding: 0.65rem;
+    border: 1px solid currentColor;
+    border-radius: 0.25rem;
+    font: inherit;
+  }
+  button {
+    justify-self: start;
+    cursor: pointer;
+  }
+</style>

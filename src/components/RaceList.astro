@@ -1,6 +1,22 @@
 ---
 import { displayDate, type Occurrence } from '../lib/races';
 import { courseText } from '../lib/race-feeds';
+import { getCollection } from 'astro:content';
+import { publishedPosts } from '../lib/content';
+import { storyRaces } from '../lib/story-races';
+const races = await getCollection('races');
+const stories = publishedPosts(await getCollection('posts')).flatMap(
+  ({ entry, path }) =>
+    entry.data.story
+      ? [
+          {
+            path,
+            title: entry.data.title,
+            ids: storyRaces(entry.data.story, races).map((r) => r.id),
+          },
+        ]
+      : [],
+);
 interface Props {
   records: Occurrence[];
   section: 'past' | 'postponed' | 'upcoming';
@@ -89,12 +105,22 @@ const groups = Map.groupBy(
                 ) : (
                   <p class="muted">Course distances not confirmed.</p>
                 )}
+                {stories
+                  .filter((s) => s.ids.includes(id))
+                  .map((s) => (
+                    <p>
+                      Race story · <a href={s.path}>{s.title}</a>
+                    </p>
+                  ))}
                 <details>
                   <summary>
                     Entry details and sources
                     <span class="visually-hidden"> for {r.name}</span>
                   </summary>
                   <div class="entry-details">
+                    {r.entryNotes?.map((note) => (
+                      <p>{note}</p>
+                    ))}
                     {r.launch && <p>{r.launch}</p>}
                     <p>
                       Organized by{' '}

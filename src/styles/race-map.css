@@ -1,0 +1,233 @@
+/* Hallmark · shape: app screen · scope: app · genre: editorial · theme: brand · redesign: full · signature: a shoreline map paired with a dated race index */
+/* The wide view keeps the selected launch and its race details in sight together. */
+.race-atlas {
+  color: var(--colors-ink);
+  max-width: 80rem;
+  margin: 0 auto;
+  padding-block: clamp(1.25rem, 3vw, 2.5rem) 3rem;
+}
+.race-atlas > header,
+.race-atlas header nav,
+.map-key,
+.atlas-actions,
+.atlas-date,
+#venue-selection:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+.race-atlas > header {
+  justify-content: space-between;
+  padding-bottom: 1.25rem;
+}
+.race-atlas h1,
+.race-atlas h2,
+.race-atlas h3 {
+  font-family: var(--journal-display);
+  font-weight: 400;
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.race-atlas h1 {
+  font-size: clamp(2rem, 4.25vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+.race-atlas h2 {
+  font-size: 2rem;
+  line-height: 1.15;
+}
+.race-atlas h3 {
+  font-size: 1.4rem;
+  line-height: 1.15;
+  margin-block: 0.3rem;
+}
+.race-atlas a {
+  text-underline-offset: 0.2em;
+}
+.race-atlas header nav a,
+.atlas-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.race-atlas :is(a, select, button, [tabindex]):focus-visible {
+  outline: 3px solid var(--colors-focus-ring);
+  outline-offset: 2px;
+}
+.atlas-skip:not(:focus) {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.atlas-layout {
+  border-top: 1px solid var(--colors-border);
+  min-width: 0;
+}
+#map-controls:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.8rem;
+  padding-block: 1rem;
+}
+#map-controls label {
+  display: grid;
+  gap: 0.25rem;
+  color: var(--colors-ink-muted);
+  font-size: 0.9rem;
+}
+#map-controls select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding-inline: 0.55rem;
+  color: var(--colors-ink);
+  background: var(--colors-surface-100);
+  border: 1px solid var(--colors-ink-muted);
+  font: inherit;
+}
+#race-map {
+  height: clamp(20rem, 57vh, 43rem);
+  border: 1px solid var(--colors-border);
+  background: var(--colors-surface-200);
+}
+.map-key {
+  gap: 0.35rem 1.1rem;
+  padding-block: 0.65rem;
+  color: var(--colors-ink-muted);
+  font-size: 0.875rem;
+}
+#race-map[hidden] + .map-key,
+#map-status:empty {
+  display: none;
+}
+.map-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.map-key b,
+.race-atlas .venue-pin {
+  display: grid;
+  place-items: center;
+  color: var(--journal-foam);
+  background: var(--journal-sea);
+  border-radius: 50%;
+  font-weight: 700;
+}
+.map-key b {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.race-atlas .venue-pin {
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 2px solid var(--journal-foam);
+  box-shadow: 0 0 0 1px var(--journal-sea);
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+.race-atlas .venue-pin[aria-pressed='true'],
+.race-atlas .venue-pin:hover {
+  color: var(--journal-sea);
+  background: var(--journal-foam);
+  border-color: var(--journal-sea);
+}
+#map-status {
+  margin-block: 0.65rem;
+}
+#race-list {
+  min-width: 0;
+  padding-top: 1rem;
+  scroll-margin-top: 1rem;
+}
+#race-list li {
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--colors-border);
+  line-height: 1.45;
+}
+#race-list h3 a {
+  color: var(--colors-ink);
+  text-decoration-thickness: 1px;
+}
+.atlas-date,
+.atlas-actions,
+.atlas-precision {
+  font-size: 0.9rem;
+}
+.atlas-date {
+  font-variant-numeric: tabular-nums;
+  color: var(--colors-ink-muted);
+}
+.atlas-date span {
+  text-transform: capitalize;
+}
+.atlas-date span:not([data-status='scheduled']) {
+  font-weight: 700;
+  color: var(--colors-ink);
+}
+.atlas-precision {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.7rem;
+  margin-top: 0.4rem;
+  color: var(--colors-ink-muted);
+}
+.atlas-precision strong {
+  font-weight: 500;
+}
+[data-precision='Organizer-confirmed launch'] .atlas-precision strong {
+  color: var(--colors-accent);
+  font-weight: 650;
+}
+#venue-selection {
+  margin-block: 0.6rem;
+}
+#venue-selection button {
+  text-decoration: underline;
+  color: var(--colors-accent);
+  min-height: 44px;
+  cursor: pointer;
+}
+@media (min-width: 54rem) {
+  .atlas-layout:has(#race-map:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(17rem, 1fr);
+    gap: clamp(1.25rem, 3vw, 3rem);
+    align-items: start;
+  }
+  .atlas-chart {
+    position: sticky;
+    top: 0;
+    background: var(--colors-surface-100);
+  }
+}
+@media (max-width: 35rem) {
+  .race-atlas > header {
+    gap: 0;
+    padding-bottom: 0.5rem;
+  }
+  #map-controls:not([hidden]) {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 0.5rem;
+  }
+  #race-map {
+    height: clamp(18rem, 45svh, 26rem);
+  }
+}
+
+.race-atlas .maplibregl-ctrl-attrib a {
+  white-space: nowrap;
+}
+.race-atlas .venue-pin:active {
+  box-shadow: 0 0 0 3px var(--journal-sea);
+}
+#map-controls select:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}

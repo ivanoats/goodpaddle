@@ -22,6 +22,7 @@ const source = z
           'entry',
           'change',
           'announcement',
+          'launch',
         ]),
       )
       .min(1),
@@ -51,7 +52,13 @@ export const raceSchema = z
     organizer: z.strictObject({ name: text, url }),
     locality: text,
     venue: text,
+    entryNotes: z.array(text).optional(),
     launch: text.optional(),
+    venueId: z.string().regex(slug).optional(),
+    waterways: z.array(text).optional(),
+    confirmedLaunch: z
+      .strictObject({ venueId: z.string().regex(slug), source: url })
+      .optional(),
     timeZone: text.refine(
       (zone) => Intl.supportedValuesOf('timeZone').includes(zone),
       'Expected an IANA time zone',
@@ -105,6 +112,18 @@ export const raceSchema = z
       issue(
         'Keep the announced start for scheduled and cancelled races, or the former date for postponements',
       );
+    if (
+      r.confirmedLaunch &&
+      (r.confirmedLaunch.venueId !== r.venueId ||
+        !r.sources.some(
+          (s) =>
+            s.url === r.confirmedLaunch?.source &&
+            s.edition === r.edition &&
+            (s.role === 'organizer' || s.role === 'registration') &&
+            s.facts.includes('launch'),
+        ))
+    )
+      issue('Launch needs matching venue and current organizer instructions');
     if (r.end && (!r.start || r.end < r.start)) issue('Invalid inclusive end');
     if (r.startTime && !r.start) issue('A start time needs a date');
     if (r.status !== 'scheduled' && !r.changeNote)

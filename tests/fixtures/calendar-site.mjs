@@ -61,15 +61,39 @@ export async function populate(dir) {
   const base = JSON.parse(
     await readFile(new URL('./races/example.json', import.meta.url), 'utf8'),
   );
+  await mkdir(join(dir, 'src/content/venues'), { recursive: true });
+  await writeFile(
+    join(dir, 'src/content/venues/fixture-shore.json'),
+    JSON.stringify({
+      name: 'Fixture shore',
+      waterways: ['Fixture Bay'],
+      point: [-122.48, 48.7],
+      source: 'https://example.org/location',
+      checked: '2027-03-01',
+    }),
+  );
   const changes = {
-    bay: {},
+    bay: {
+      venueId: 'fixture-shore',
+      seriesId: 'fixture-series',
+      confirmedLaunch: {
+        venueId: 'fixture-shore',
+        source: base.sources[0].url,
+      },
+      sources: [
+        { ...base.sources[0], facts: [...base.sources[0].facts, 'launch'] },
+      ],
+    },
     cancelled: {
       name: 'Cancelled fixture',
+      venueId: 'fixture-shore',
+      seriesId: 'fixture-series',
       status: 'cancelled',
       changeNote: 'The host cancelled this race.',
     },
     postponed: {
       name: 'Postponed fixture',
+      waterways: ['Unmapped Inlet'],
       status: 'postponed',
       start: undefined,
       previousStart: base.start,
