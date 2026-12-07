@@ -102,6 +102,7 @@ async function initialize() {
       const marker = document.createElement('button');
       marker.type = 'button';
       marker.className = 'venue-pin';
+      marker.setAttribute('aria-pressed', String(venue === id));
       const singleSymbol =
         labels[0] === 'Organizer-confirmed launch' ? '✓' : '≈';
       marker.textContent = labels.length > 1 ? '◐' : singleSymbol;
@@ -117,7 +118,11 @@ async function initialize() {
       if (!venue || venue === id) bounds.extend(coords);
     }
     if (!bounds.isEmpty())
-      map.fitBounds(bounds, { padding: 54, maxZoom: 13, duration: 0 });
+      map.fitBounds(bounds, {
+        padding: { top: 54, right: 54, bottom: 80, left: 54 },
+        maxZoom: 13,
+        duration: 0,
+      });
     else status.textContent = 'No mapped venues for this selection.';
   }
   water.onchange = () => {
