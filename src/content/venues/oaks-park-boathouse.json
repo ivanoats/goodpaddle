@@ -1,0 +1,7 @@
+{
+  "name": "Oaks Park Community Boathouse floating dock",
+  "waterways": ["Willamette River"],
+  "point": [-122.66488, 45.47006],
+  "source": "https://www.arcgis.com/home/webmap/viewer.html?basemap=satellite&center=-122.66488,45.47006&level=19",
+  "checked": "2026-12-06"
+}

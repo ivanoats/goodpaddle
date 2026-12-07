@@ -5,7 +5,7 @@ import Site from '../../../layouts/Site.astro';
 import { calendar, displayDate } from '../../../lib/races';
 import { version } from 'maplibre-gl/package.json';
 const mapAssets = '/maplibre/' + version + '/';
-import { basemaps } from '../../../scripts/basemaps';
+import { basemaps, defaultBasemap } from '../../../scripts/basemaps';
 const preview =
   process.env.CONTEXT === 'deploy-preview' ||
   process.env.CONTEXT === 'branch-deploy';
@@ -22,15 +22,33 @@ const { upcoming, postponed } = calendar(
 );
 const rows = [...upcoming, ...postponed].map(({ id, data: r }) => {
   const venue = r.venueId ? venues.get(r.venueId) : undefined;
-  const evidence =
+  const launchEvidence =
     r.confirmedLaunch &&
     r.sources.find(
       (s) =>
         s.url === r.confirmedLaunch?.source &&
         s.edition === r.edition &&
-        ['organizer', 'registration'].includes(s.role) &&
+        ['organizer', 'registration', 'editor'].includes(s.role) &&
         s.facts.includes('launch'),
     );
+  const evidence =
+    launchEvidence ||
+    (venue && !r.priorVenue
+      ? r.sources.find(
+          (s) =>
+            s.role === 'editor' &&
+            s.edition === r.edition &&
+            s.url === venue.source &&
+            s.description &&
+            s.facts.includes('place'),
+        )
+      : undefined);
+  const confirmedLabel =
+    evidence?.role === 'editor'
+      ? launchEvidence
+        ? 'Editor-confirmed launch'
+        : 'Editor-confirmed venue'
+      : 'Organizer-confirmed launch';
   const waters = [
     ...new Set([...(venue?.waterways ?? []), ...(r.waterways ?? [])]),
   ];
@@ -40,11 +58,15 @@ const rows = [...upcoming, ...postponed].map(({ id, data: r }) => {
     venue,
     evidence,
     waters,
-    label: evidence
-      ? 'Organizer-confirmed launch'
-      : venue
-        ? 'Approximate venue'
-        : 'Location to be mapped',
+    destination: venue ? `${venue.point[1]},${venue.point[0]}` : undefined,
+    symbol: r.priorVenue ? '?' : evidence ? '✓' : '≈',
+    label: r.priorVenue
+      ? `${r.priorVenue.edition} venue — unconfirmed for ${r.edition}`
+      : evidence
+        ? confirmedLabel
+        : venue
+          ? 'Approximate venue'
+          : 'Location to be mapped',
   };
 });
 const waters = [...new Set(rows.flatMap((row) => row.waters))].sort();
@@ -84,7 +106,7 @@ const waters = [...new Set(rows.flatMap((row) => row.waters))].sort();
                 <option
                   title={b.label}
                   value={id}
-                  selected={id === 'positron'}
+                  selected={id === defaultBasemap}
                   disabled={preview && id === 'stamen-terrain'}
                 >
                   {b.label.split(' · ')[0]}
@@ -109,9 +131,29 @@ const waters = [...new Set(rows.flatMap((row) => row.waters))].sort();
           <span>
             <b aria-hidden="true">✓</b> Organizer-confirmed launch
           </span>
+          {[
+            ...new Set(
+              rows
+                .filter((row) => row.evidence?.role === 'editor')
+                .map((row) => row.label),
+            ),
+          ].map((label) => (
+            <span>
+              <b aria-hidden="true">✓</b> {label}
+            </span>
+          ))}
           <span>
             <b aria-hidden="true">≈</b> Approximate venue
           </span>
+          {[
+            ...new Set(
+              rows.filter((row) => row.r.priorVenue).map((row) => row.label),
+            ),
+          ].map((label) => (
+            <span>
+              <b aria-hidden="true">?</b> {label}
+            </span>
+          ))}
         </div>
         <p id="map-status" role="status"></p>
       </div>
@@ -121,51 +163,87 @@ const waters = [...new Set(rows.flatMap((row) => row.waters))].sort();
           <strong></strong> <button type="button">Show all venues</button>
         </p>
         <ol>
-          {rows.map(({ id, r, venue, evidence, waters, label }) => (
-            <li
-              data-waters={JSON.stringify(waters)}
-              data-venue={r.venueId}
-              data-name={venue?.name}
-              data-point={venue && JSON.stringify(venue.point)}
-              data-precision={label}
-            >
-              <p class="atlas-date">
-                {r.start ? (
-                  <time datetime={r.start}>
-                    {r.dateIsWeekend && 'Weekend of '}
-                    {displayDate(r.start)}
-                    {r.end && r.end !== r.start && ' – ' + displayDate(r.end)}
-                  </time>
-                ) : (
-                  'New date to be announced'
-                )}{' '}
-                <span data-status={r.status}>{r.status}</span>
-              </p>
-              <h3>
-                <a href={'/races/#' + id}>{r.name}</a>
-              </h3>
-              {r.changeNote && <p>{r.changeNote}</p>}
-              <p>
-                {venue?.name ?? r.venue}, {r.locality}
-              </p>
-              <p class="atlas-precision">
-                <strong>{label}</strong>
-                {evidence && (
-                  <>
-                    {' '}
-                    <a href={evidence.url}>Organizer instructions</a>{' '}
-                    <small>Checked {displayDate(evidence.checked)}</small>
-                  </>
-                )}
-              </p>
-              {venue && (
-                <p class="atlas-actions">
-                  <a href={venue.source}>Location source</a>
-                  <a href={'?venue=' + r.venueId}>View venue</a>
+          {rows.map(
+            ({
+              id,
+              r,
+              venue,
+              evidence,
+              waters,
+              label,
+              symbol,
+              destination,
+            }) => (
+              <li
+                data-waters={JSON.stringify(waters)}
+                data-venue={r.venueId}
+                data-name={venue?.name}
+                data-point={venue && JSON.stringify(venue.point)}
+                data-precision={label}
+                data-symbol={symbol}
+              >
+                <p class="atlas-date">
+                  {r.start ? (
+                    <time datetime={r.start}>
+                      {r.dateIsWeekend && 'Weekend of '}
+                      {displayDate(r.start)}
+                      {r.end && r.end !== r.start && ' – ' + displayDate(r.end)}
+                    </time>
+                  ) : (
+                    'New date to be announced'
+                  )}{' '}
+                  <span data-status={r.status}>{r.status}</span>
                 </p>
-              )}
-            </li>
-          ))}
+                <h3>
+                  <a href={'/races/#' + id}>{r.name}</a>
+                </h3>
+                {r.changeNote && <p>{r.changeNote}</p>}
+                <p>
+                  {venue?.name ?? r.venue}, {r.locality}
+                </p>
+                <p class="atlas-precision">
+                  <strong>{label}</strong>
+                  {r.priorVenue && (
+                    <>
+                      {' '}
+                      <a href={r.priorVenue.source}>
+                        {r.priorVenue.edition} race details
+                      </a>
+                    </>
+                  )}
+                  {evidence && (
+                    <>
+                      {' '}
+                      {evidence.role === 'editor' ? (
+                        evidence.description
+                      ) : (
+                        <a href={evidence.url}>Organizer instructions</a>
+                      )}{' '}
+                      <small>Checked {displayDate(evidence.checked)}</small>
+                    </>
+                  )}
+                </p>
+                {venue && (
+                  <p class="atlas-actions">
+                    <a href={`https://maps.apple.com/?daddr=${destination}`}>
+                      Apple Maps directions
+                    </a>
+                    <a
+                      href={`https://www.google.com/maps/dir/?api=1&destination=${destination}`}
+                    >
+                      Google Maps directions
+                    </a>
+                    <a href={venue.source}>
+                      {venue.source.startsWith('https://www.openstreetmap.org/')
+                        ? 'Location source · © OpenStreetMap contributors'
+                        : 'Location source'}
+                    </a>
+                    <a href={'?venue=' + r.venueId}>View venue</a>
+                  </p>
+                )}
+              </li>
+            ),
+          )}
         </ol>
         {!rows.length && <p>No upcoming or postponed races are listed.</p>}
       </section>

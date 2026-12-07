@@ -6,7 +6,7 @@
     "url": "https://pnworca.org/"
   },
   "locality": "Seattle, WA",
-  "venue": "Venue not announced",
+  "venue": "Warren G. Magnuson Park dock",
   "timeZone": "America/Los_Angeles",
   "start": "2027-03-27",
   "dateIsWeekend": true,
@@ -15,7 +15,7 @@
   "round": "7",
   "editorialState": "approved",
   "discovered": "2026-12-05",
-  "verified": "2026-12-05",
+  "verified": "2026-12-06",
   "sources": [
     {
       "description": "PNWORCA 2027 Race Calendar graphic posted on Facebook by a longstanding club race organizer; supplied by GoodPaddle editor on December 5, 2026.",
@@ -30,6 +30,19 @@
       "edition": "2027",
       "checked": "2026-12-05",
       "facts": ["sup", "surfski", "oc1", "oc2"]
+    },
+    {
+      "url": "https://www.openstreetmap.org/node/4424150442",
+      "role": "editor",
+      "edition": "2027",
+      "checked": "2026-12-06",
+      "description": "GoodPaddle editor identified Warren G. Magnuson Park dock as the put-in for the 2027 race.",
+      "facts": ["place", "launch"]
     }
-  ]
+  ],
+  "venueId": "magnuson-park",
+  "confirmedLaunch": {
+    "venueId": "magnuson-park",
+    "source": "https://www.openstreetmap.org/node/4424150442"
+  }
 }

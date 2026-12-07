@@ -1,0 +1,7 @@
+{
+  "name": "Marine Park beach launch",
+  "waterways": ["Bellingham Bay"],
+  "point": [-122.516456, 48.7189921],
+  "source": "https://www.openstreetmap.org/node/9789432464",
+  "checked": "2026-12-06"
+}

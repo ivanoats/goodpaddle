@@ -1,0 +1,7 @@
+{
+  "name": "Lutherwood Camp lakeshore",
+  "waterways": ["Lake Samish"],
+  "point": [-122.42627, 48.66813],
+  "source": "https://www.arcgis.com/home/webmap/viewer.html?basemap=satellite&center=-122.42627,48.66813&level=19",
+  "checked": "2026-12-06"
+}

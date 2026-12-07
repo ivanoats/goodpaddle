@@ -11,6 +11,7 @@ export const basemaps = {
           type: 'raster',
           tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
           tileSize: 256,
+          maxzoom: 19,
           attribution:
             '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
         },
@@ -67,3 +68,5 @@ export const basemaps = {
 >;
 
 export type BasemapId = keyof typeof basemaps;
+
+export const defaultBasemap: BasemapId = 'osm';

@@ -6,7 +6,7 @@
     "url": "https://pnworca.org/"
   },
   "locality": "Portland, OR",
-  "venue": "Venue not announced",
+  "venue": "Fred’s Marina (2026 venue — unconfirmed for 2027)",
   "timeZone": "America/Los_Angeles",
   "start": "2027-01-02",
   "dateIsWeekend": true,
@@ -31,5 +31,10 @@
       "checked": "2026-12-05",
       "facts": ["sup", "surfski", "oc1", "oc2"]
     }
-  ]
+  ],
+  "venueId": "freds-marina",
+  "priorVenue": {
+    "edition": "2026",
+    "source": "https://pnworca.org/events/winter-series-race-1-hosted-by-wasabi/"
+  }
 }

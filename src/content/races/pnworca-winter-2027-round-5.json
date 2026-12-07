@@ -6,7 +6,7 @@
     "url": "https://pnworca.org/"
   },
   "locality": "Vancouver, BC",
-  "venue": "Venue not announced",
+  "venue": "Burrard Civic Marina, Vanier Park (2026 venue — unconfirmed for 2027)",
   "timeZone": "America/Vancouver",
   "start": "2027-02-27",
   "dateIsWeekend": true,
@@ -31,5 +31,10 @@
       "checked": "2026-12-05",
       "facts": ["sup", "surfski", "oc1", "oc2"]
     }
-  ]
+  ],
+  "venueId": "burrard-civic-marina",
+  "priorVenue": {
+    "edition": "2026",
+    "source": "https://pnworca.org/events/winter-series-race-5/"
+  }
 }

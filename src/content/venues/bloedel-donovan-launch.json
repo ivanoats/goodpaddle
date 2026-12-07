@@ -1,7 +1,7 @@
 {
   "name": "Bloedel Donovan Park boat launch",
   "waterways": ["Lake Whatcom"],
-  "point": [-122.4179, 48.7604],
-  "source": "https://thepaddlinghub.com/directory/washington/bloedel-donovan-park",
+  "point": [-122.4177264, 48.7605113],
+  "source": "https://www.openstreetmap.org/node/4393131755",
   "checked": "2026-12-06"
 }

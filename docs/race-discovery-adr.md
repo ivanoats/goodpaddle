@@ -27,12 +27,14 @@ For Washington coastal venues, the Coastal Atlas identifies facilities including
 Use these labels in the marker's accessible name, venue panel and race list. Record confirmation per race occurrence, including individual rounds at a shared venue.
 
 - **Organizer-confirmed launch** requires a current-edition organizer instruction, or an organizer-designated registration page, explicitly naming or mapping the put-in. Match that put-in to sourced coordinates. Show the launch name, a link to the instruction and the date checked beside the label.
+- **Editor-confirmed launch** records the editor’s explicit confirmation of a specific put-in for the current race edition. Cite the mapped feature and record the confirmation and date on the occurrence.
 - **Approximate venue** applies when the race identifies a park, bay or club and only the general venue can be placed. For example, an announcement naming Gas Works Park supports a park marker. A nearby ramp in the city inventory does not establish the race launch. If organizer instructions conflict, use the verified general venue until the conflict is resolved.
+- **2026 venue — unconfirmed for 2027** marks a race at its documented prior venue while current-edition directions are pending. Use the years of the two editions in the label, link the prior race details, and update the marker when the organizer publishes the venue or put-in.
 - **Location to be mapped** keeps the race in the list when there is no sourced point. A changed launch or new edition requires fresh review before displaying confirmation.
 
 ## Basemap choices
 
-Use MapLibre with the same eight choices as the Salish Sea Ferry Map. Start GoodPaddle on OpenFreeMap Positron so venue symbols stand out against the background. [Ferry Map credits](https://salishseaferrymap.com/about) · [Basemap configuration](https://github.com/ivanoats/Salish-Sea-Ferry-Map/blob/HEAD/src/components/map/basemaps.ts)
+Use MapLibre with the same eight choices as the Salish Sea Ferry Map. Start GoodPaddle on OpenStreetMap so paddlers can see nearby access roads, paths and mapped parking. Apple Maps and Google Maps directions use the venue pin as their destination. [Ferry Map credits](https://salishseaferrymap.com/about) · [Basemap configuration](https://github.com/ivanoats/Salish-Sea-Ferry-Map/blob/HEAD/src/components/map/basemaps.ts)
 
 | Provider      | Styles                                 |
 | ------------- | -------------------------------------- |
