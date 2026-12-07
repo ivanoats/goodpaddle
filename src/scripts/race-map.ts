@@ -88,6 +88,7 @@ async function initialize() {
       e.el.hidden = !matches.includes(e) || Boolean(venue && e.venue !== venue);
     renderMarkers(matches, venue);
   }
+  const emptySelection = 'No mapped venues for this selection.';
   function renderMarkers(matches: typeof entries, venue: string | undefined) {
     if (!library || !map) return;
     for (const m of markers.splice(0)) m.remove();
@@ -117,13 +118,17 @@ async function initialize() {
       );
       if (!venue || venue === id) bounds.extend(coords);
     }
-    if (!bounds.isEmpty())
-      map.fitBounds(bounds, {
-        padding: { top: 54, right: 54, bottom: 80, left: 54 },
-        maxZoom: 13,
-        duration: 0,
-      });
-    else status.textContent = 'No mapped venues for this selection.';
+    if (bounds.isEmpty()) {
+      status.textContent = emptySelection;
+      return;
+    }
+    // Keep tile errors, but drop an empty-selection notice once pins return.
+    if (status.textContent === emptySelection) status.textContent = '';
+    map.fitBounds(bounds, {
+      padding: { top: 54, right: 54, bottom: 80, left: 54 },
+      maxZoom: 13,
+      duration: 0,
+    });
   }
   water.onchange = () => {
     status.textContent = '';

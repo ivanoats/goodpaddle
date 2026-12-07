@@ -93,6 +93,7 @@ export async function populate(dir) {
     },
     postponed: {
       name: 'Postponed fixture',
+      waterways: ['Unmapped Inlet'],
       status: 'postponed',
       start: undefined,
       previousStart: base.start,

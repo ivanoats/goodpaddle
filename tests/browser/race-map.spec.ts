@@ -49,3 +49,20 @@ test('unavailable tiles leave the calendar and location evidence accessible', as
     page.getByRole('link', { name: 'Organizer instructions' }),
   ).toHaveAttribute('href', /example.org/);
 });
+test('returning from a waterway without pins clears the empty-map notice', async ({
+  page,
+}) => {
+  await page.route('https://tiles.openfreemap.org/styles/**', (route) =>
+    route.fulfill({ json: { version: 8, sources: {}, layers: [] } }),
+  );
+  await page.goto('/races/map/');
+  await expect(page.locator('.venue-pin')).toHaveCount(1);
+  await page.getByLabel('Waterway').selectOption('Unmapped Inlet');
+  await expect(page.locator('#map-status')).toHaveText(
+    'No mapped venues for this selection.',
+  );
+  await expect(page.locator('#race-list li:visible')).toHaveCount(1);
+  await page.goBack();
+  await expect(page.locator('.venue-pin')).toHaveCount(1);
+  await expect(page.locator('#map-status')).toBeEmpty();
+});
