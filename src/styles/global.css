@@ -127,6 +127,21 @@ footer > p {
   }
 }
 
+.journal-story .story-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--colors-ink);
+  border-radius: 0.25rem;
+  background: var(--journal-sea);
+  color: var(--journal-foam);
+  font-weight: 650;
+  text-decoration: none;
+}
+.journal-story .story-cta:hover {
+  background: color-mix(in srgb, var(--journal-sea) 85%, black);
+}
 :where(a, button):active {
   text-decoration: underline;
 }
