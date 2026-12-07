@@ -1,14 +1,14 @@
 import { test, expect } from '@playwright/test';
+import sharp from 'sharp';
 test.use({ baseURL: 'http://127.0.0.1:4322' });
 test.beforeEach(async ({ page }) => {
+  const tile = await sharp({
+    create: { width: 256, height: 256, channels: 3, background: '#aaddef' },
+  })
+    .png()
+    .toBuffer();
   await page.route('https://tile.openstreetmap.org/**', (route) =>
-    route.fulfill({
-      contentType: 'image/png',
-      body: Buffer.from(
-        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jaksAAAAASUVORK5CYII=',
-        'base64',
-      ),
-    }),
+    route.fulfill({ contentType: 'image/png', body: tile }),
   );
 });
 test('waterway, venue and keyboard selection survive style changes and history', async ({
