@@ -1,0 +1,33 @@
+---
+import Site from '../../../layouts/Site.astro';
+import * as styles from '../../../styles/site';
+---
+
+<Site
+  title="Thanks for contributing"
+  description="Your submission reached Good Paddle. An editor will review it."
+  noindex
+>
+  <section class={styles.prose}>
+    <p class={styles.eyebrow}>Submission received</p>
+    <h1 class="thanks-title">Thanks, it’s on its way.</h1>
+    <p>
+      An editor will review what you sent. If you left an email, we may write to
+      you with a question before anything is published.
+    </p>
+    <p>
+      <a href="/races/">Back to the race calendar</a> or{' '}
+      <a href="/races/submit/">send another</a>.
+    </p>
+  </section>
+</Site>
+<style>
+  .thanks-title {
+    font-family: var(--journal-display);
+    font-weight: 400;
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-block: 0.5rem 1rem;
+  }
+</style>

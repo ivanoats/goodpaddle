@@ -18,32 +18,81 @@ import Site from '../../layouts/Site.astro';
       <form
         name="race-venue"
         method="post"
+        action="/races/submit/thanks/"
         data-netlify="true"
         data-netlify-honeypot="website"
       >
-        <label>
-          Venue name <input name="venue" required maxlength="200" />
-        </label>
-        <label>
-          Waterway and town <input name="location" required maxlength="240" />
-        </label>
-        <label>
-          Which race or series uses this venue?{' '}
+        <p class="form-note">All fields are required unless marked optional.</p>
+        <div class="field">
+          <label for="venue-name">Venue name</label>
+          <p class="hint" id="venue-name-hint">
+            Where paddlers launch, such as Golden Gardens beach.
+          </p>
+          <input
+            id="venue-name"
+            name="venue"
+            required
+            maxlength="200"
+            aria-describedby="venue-name-hint"
+          />
+        </div>
+        <div class="field">
+          <label for="venue-location">Waterway and town</label>
+          <p class="hint" id="venue-location-hint">
+            For example, Shilshole Bay, Seattle.
+          </p>
+          <input
+            id="venue-location"
+            name="location"
+            required
+            maxlength="240"
+            aria-describedby="venue-location-hint"
+          />
+        </div>
+        <div class="field">
+          <label for="venue-details">
+            Which race or series uses this venue?
+          </label>
+          <p class="hint" id="venue-details-hint">
+            Name one or more.
+          </p>
           <textarea
+            id="venue-details"
             name="details"
             required
-            rows="4"
+            rows="2"
             maxlength="5000"
+            aria-describedby="venue-details-hint"
           ></textarea>
-        </label>
-        <label>
-          Organizer’s launch instructions (optional URL){' '}
-          <input name="source" type="url" />
-        </label>
-        <label>
-          Your email (optional){' '}
-          <input name="email" type="email" autocomplete="email" />
-        </label>
+        </div>
+        <div class="field">
+          <label for="venue-source">
+            Link to launch or parking info (optional)
+          </label>
+          <p class="hint" id="venue-source-hint">
+            The organizer’s page works best. Starts with https://
+          </p>
+          <input
+            id="venue-source"
+            name="source"
+            type="url"
+            placeholder="https://"
+            aria-describedby="venue-source-hint"
+          />
+        </div>
+        <div class="field">
+          <label for="venue-email">Your email (optional)</label>
+          <p class="hint" id="venue-email-hint">
+            Only if you’re happy for us to ask a follow-up question.
+          </p>
+          <input
+            id="venue-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            aria-describedby="venue-email-hint"
+          />
+        </div>
         <p hidden>
           <label>
             Leave blank <input name="website" />
@@ -61,24 +110,39 @@ import Site from '../../layouts/Site.astro';
       <form
         name="race-story"
         method="post"
+        action="/races/submit/thanks/"
         data-netlify="true"
         data-netlify-honeypot="website"
       >
-        <label>
-          Race or series and season{' '}
-          <input name="subject" required maxlength="240" />
-        </label>
-        <label>
-          Your story{' '}
-          <textarea name="story" required rows="8" maxlength="30000"></textarea>
-        </label>
-        <label>
-          Preferred byline <input name="byline" required maxlength="150" />
-        </label>
-        <label>
-          Your email{' '}
-          <input name="email" type="email" autocomplete="email" required />
-        </label>
+        <p class="form-note">All fields are required.</p>
+        <div class="field">
+          <label for="story-subject">Race or series and season</label>
+          <input id="story-subject" name="subject" required maxlength="240" />
+        </div>
+        <div class="field">
+          <label for="story-body">Your story</label>
+          <textarea
+            id="story-body"
+            name="story"
+            required
+            rows="8"
+            maxlength="30000"
+          ></textarea>
+        </div>
+        <div class="field">
+          <label for="story-byline">Preferred byline</label>
+          <input id="story-byline" name="byline" required maxlength="150" />
+        </div>
+        <div class="field">
+          <label for="story-email">Your email</label>
+          <input
+            id="story-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+          />
+        </div>
         <p hidden>
           <label>
             Leave blank <input name="website" />
@@ -99,17 +163,42 @@ import Site from '../../layouts/Site.astro';
     margin: 2rem auto;
     padding-inline: 1rem;
   }
+  h1,
+  h2 {
+    font-family: var(--journal-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
   section {
-    margin-block: 2rem;
+    margin-block: 2.5rem;
   }
   form,
-  form label {
+  .field {
     display: grid;
     gap: 0.4rem;
   }
   form {
-    gap: 1rem;
+    gap: 1.25rem;
     margin-block: 1rem;
+  }
+  label {
+    font-weight: 600;
+  }
+  .hint,
+  .form-note {
+    color: var(--colors-ink-muted);
+    font-size: 0.95rem;
   }
   input,
   textarea,
@@ -119,8 +208,20 @@ import Site from '../../layouts/Site.astro';
     border-radius: 0.25rem;
     font: inherit;
   }
+  input::placeholder {
+    color: var(--colors-ink-muted);
+  }
   button {
     justify-self: start;
+    min-height: 44px;
+    padding-inline: 1.1rem;
+    border-color: var(--colors-ink);
+    background: var(--journal-sea);
+    color: var(--journal-foam);
+    font-weight: 650;
     cursor: pointer;
+  }
+  button:hover {
+    background: color-mix(in srgb, var(--journal-sea) 85%, black);
   }
 </style>

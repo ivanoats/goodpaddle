@@ -72,6 +72,21 @@ test('calendar publishes reviewed occurrences through the installed Astro loader
         .get(),
       ['race-venue', 'race-story'],
     );
+    assert.deepEqual(
+      intake('form[method="post"]')
+        .map((_, form) => form.attribs.action)
+        .get(),
+      ['/races/submit/thanks/', '/races/submit/thanks/'],
+    );
+    const thanks = await readFile(
+      join(dir, 'dist/races/submit/thanks/index.html'),
+      'utf8',
+    );
+    assert.match(thanks, /<meta name="robots" content="noindex"/);
+    assert.match(
+      thanks,
+      /<link rel="canonical" href="https:\/\/www\.goodpaddle\.com\/races\/submit\/thanks\/"/,
+    );
     assert.doesNotMatch(sitemap, /pending/);
     const source = JSON.parse(await readFile(race('bay.json'), 'utf8'));
     await writeFile(

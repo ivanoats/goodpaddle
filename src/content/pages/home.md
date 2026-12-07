@@ -22,3 +22,5 @@ The Good Paddle online community will attempt to bring the SUP vibe, and more Al
 ## Share your good paddle
 
 Tag your idea of what makes a good paddle with **#goodpaddle**. Find Good Paddle on [Instagram](https://www.instagram.com/goodpaddle/)
+
+<p><a class="story-cta" href="/races/submit/#story">Share a race story</a></p>
