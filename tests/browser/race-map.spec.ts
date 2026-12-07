@@ -96,7 +96,7 @@ for (const [id, name, label, symbol] of [
   }) => {
     await page.goto('/races/map/');
     const pin = page.getByRole('button', {
-      name: name + ' · ' + label,
+      name: `${name} · ${label}`,
       exact: true,
     });
     const row = page.locator(`#race-list li[data-venue="${id}"]`);
@@ -111,7 +111,7 @@ for (const [id, name, label, symbol] of [
         ).toHaveAttribute('href', 'https://example.org/races/2026/south-beach');
       } else {
         await expect(row.locator('.atlas-precision')).toContainText(
-          'Editor verified ' + name + ' for 2027.',
+          `Editor verified ${name} for 2027.`,
         );
         await expect(row.locator('.atlas-precision small')).toContainText(
           '2027',

@@ -123,10 +123,10 @@ async function populateMapLabels(dir) {
   ];
   await Promise.all(
     venues.flatMap(([id, name, point]) => {
-      const source = 'https://example.org/location/' + id;
+      const source = `https://example.org/location/${id}`;
       const race = {
         ...base,
-        name: name + ' race',
+        name: `${name} race`,
         venue: name,
         venueId: id,
         aliases: [],
@@ -148,13 +148,13 @@ async function populateMapLabels(dir) {
           edition: base.edition,
           checked: base.verified,
           url: source,
-          description: 'Editor verified ' + name + ' for 2027.',
+          description: `Editor verified ${name} for 2027.`,
           facts,
         });
       }
       return [
         writeFile(
-          join(dir, 'src/content/venues', id + '.json'),
+          join(dir, 'src/content/venues', `${id}.json`),
           JSON.stringify({
             name,
             point,
@@ -164,7 +164,7 @@ async function populateMapLabels(dir) {
           }),
         ),
         writeFile(
-          join(dir, 'src/content/races', id + '.json'),
+          join(dir, 'src/content/races', `${id}.json`),
           JSON.stringify(race),
         ),
       ];
