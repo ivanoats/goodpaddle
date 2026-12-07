@@ -6,14 +6,14 @@
     "url": "https://pnworca.org/"
   },
   "locality": "Tacoma, WA",
-  "venue": "Venue not announced",
+  "venue": "Jack Hyde Park waterfront",
   "timeZone": "America/Los_Angeles",
   "start": "2027-10-16",
   "dateIsWeekend": true,
   "status": "scheduled",
   "editorialState": "approved",
   "discovered": "2026-12-05",
-  "verified": "2026-12-05",
+  "verified": "2026-12-06",
   "sources": [
     {
       "description": "PNWORCA 2027 Race Calendar graphic posted on Facebook by a longstanding club race organizer; supplied by GoodPaddle editor on December 5, 2026.",
@@ -28,6 +28,15 @@
       "edition": "2027",
       "checked": "2026-12-05",
       "facts": ["sup", "surfski", "oc1", "oc2"]
+    },
+    {
+      "url": "https://www.openstreetmap.org/node/5857021225",
+      "role": "editor",
+      "edition": "2027",
+      "checked": "2026-12-06",
+      "description": "GoodPaddle editor confirmed this race location. The pin marks the waterfront monument at Jack Hyde Park.",
+      "facts": ["place"]
     }
-  ]
+  ],
+  "venueId": "jack-hyde-park"
 }

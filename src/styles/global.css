@@ -97,7 +97,7 @@ main article h2,
 .journal-story h2:first-child {
   margin-top: 0;
 }
-footer > p {
+.footer-tagline {
   font-family: var(--journal-display);
   font-size: 1.35rem;
 }

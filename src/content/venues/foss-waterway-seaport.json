@@ -1,0 +1,7 @@
+{
+  "name": "Foss Waterway Seaport public dock",
+  "waterways": ["Thea Foss Waterway"],
+  "point": [-122.4368217, 47.258605],
+  "source": "https://www.openstreetmap.org/way/230402329",
+  "checked": "2026-12-06"
+}

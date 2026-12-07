@@ -1,5 +1,5 @@
 import type { Map as RaceMap, Marker } from 'maplibre-gl';
-import { basemaps, type BasemapId } from './basemaps';
+import { basemaps, defaultBasemap, type BasemapId } from './basemaps';
 
 function element<T extends HTMLElement>(selector: string): T {
   const found = document.querySelector<T>(selector);
@@ -29,7 +29,9 @@ async function initialize() {
   let library: typeof import('maplibre-gl') | undefined;
   if (container.dataset.module) {
     try {
-      library = await import(/* @vite-ignore */ container.dataset.module);
+      // An absolute URL keeps Vite from rewriting this public asset in dev.
+      const moduleUrl = new URL(container.dataset.module, location.href).href;
+      library = await import(/* @vite-ignore */ moduleUrl);
     } catch {
       status.textContent = 'Map could not load. Use the race list below.';
     }
@@ -42,7 +44,7 @@ async function initialize() {
     try {
       map = new library.Map({
         container,
-        style: basemaps.positron.style,
+        style: basemaps[defaultBasemap].style,
         center: [-122.45, 47.6],
         zoom: 7,
       });
@@ -104,9 +106,8 @@ async function initialize() {
       marker.type = 'button';
       marker.className = 'venue-pin';
       marker.setAttribute('aria-pressed', String(venue === id));
-      const singleSymbol =
-        labels[0] === 'Organizer-confirmed launch' ? '✓' : '≈';
-      marker.textContent = labels.length > 1 ? '◐' : singleSymbol;
+      const singleSymbol = visible[0].el.dataset.symbol;
+      marker.textContent = labels.length > 1 ? '◐' : (singleSymbol ?? '≈');
       marker.title = `${name} · ${labels.join(' / ')}`;
       marker.setAttribute('aria-label', marker.title);
       marker.addEventListener('click', () => {
@@ -126,7 +127,7 @@ async function initialize() {
     if (status.textContent === emptySelection) status.textContent = '';
     map.fitBounds(bounds, {
       padding: { top: 54, right: 54, bottom: 80, left: 54 },
-      maxZoom: 13,
+      maxZoom: venue ? 17 : 13,
       duration: 0,
     });
   }

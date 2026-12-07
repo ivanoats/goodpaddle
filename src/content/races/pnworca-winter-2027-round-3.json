@@ -6,7 +6,7 @@
     "url": "https://pnworca.org/"
   },
   "locality": "Kalama, WA",
-  "venue": "Venue not announced",
+  "venue": "Louis Rasmussen Park (2026 venue — unconfirmed for 2027)",
   "timeZone": "America/Los_Angeles",
   "start": "2027-01-30",
   "dateIsWeekend": true,
@@ -31,5 +31,10 @@
       "checked": "2026-12-05",
       "facts": ["sup", "surfski", "oc1", "oc2"]
     }
-  ]
+  ],
+  "venueId": "louis-rasmussen-park",
+  "priorVenue": {
+    "edition": "2026",
+    "source": "https://maunahale.org/kalama-race"
+  }
 }

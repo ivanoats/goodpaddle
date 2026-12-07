@@ -75,7 +75,17 @@ const canonical = new URL(canonicalPath, Astro.site);
         <slot />
       </main>
       <footer class={styles.footer}>
-        <p>Good Paddle · Time well spent on the water.</p>
+        <div>
+          <p class="footer-tagline">
+            Good Paddle · Time well spent on the water.
+          </p>
+          <p>
+            This site was developed by{' '}
+            <a href="https://ivanstorck.com">Ivan Storck</a> using{' '}
+            <a href="https://verdant-design.org">Verdant Design</a> and hosted
+            by <a href="https://www.netlify.com/">Netlify</a>.
+          </p>
+        </div>
         <fieldset class={styles.theme}>
           <legend>Appearance</legend>
           {['system', 'light', 'dark'].map((value) => (

@@ -4,6 +4,7 @@ const text = z.string().trim().min(1);
 const url = z.url({ protocol: /^https?$/ });
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const date = z.iso.date();
+const editionYear = /^\d{4}$/;
 const requiredFacts = ['race', 'date', 'place'] as const;
 const craftFacts = ['sup', 'kayak', 'surfski', 'oc1', 'oc2'] as const;
 const source = z
@@ -56,6 +57,9 @@ export const raceSchema = z
     launch: text.optional(),
     venueId: z.string().regex(slug).optional(),
     waterways: z.array(text).optional(),
+    priorVenue: z
+      .strictObject({ edition: z.string().regex(editionYear), source: url })
+      .optional(),
     confirmedLaunch: z
       .strictObject({ venueId: z.string().regex(slug), source: url })
       .optional(),
@@ -119,11 +123,22 @@ export const raceSchema = z
           (s) =>
             s.url === r.confirmedLaunch?.source &&
             s.edition === r.edition &&
-            (s.role === 'organizer' || s.role === 'registration') &&
+            (['organizer', 'registration'].includes(s.role) ||
+              (s.role === 'editor' && Boolean(s.description))) &&
             s.facts.includes('launch'),
         ))
     )
-      issue('Launch needs matching venue and current organizer instructions');
+      issue(
+        'Launch needs a matching venue and current organizer instructions or documented editor confirmation',
+      );
+    if (
+      r.priorVenue &&
+      (!r.venueId ||
+        r.confirmedLaunch ||
+        !editionYear.test(r.edition) ||
+        r.priorVenue.edition >= r.edition)
+    )
+      issue('A prior venue needs a mapped venue and an earlier edition');
     if (r.end && (!r.start || r.end < r.start)) issue('Invalid inclusive end');
     if (r.startTime && !r.start) issue('A start time needs a date');
     if (r.status !== 'scheduled' && !r.changeNote)

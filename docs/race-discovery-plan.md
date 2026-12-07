@@ -20,7 +20,7 @@ The [submission intake decision](submission-intake-adr.md) adds private venue an
 ## 3. Add the interactive map and eight basemaps
 
 - Load MapLibre and its styles only on the discovery route. Fit the initial extent to mapped upcoming venues, handle a single point without excessive zoom, and show the list when there are no points. Waterway selection updates the extent and list. Manual panning leaves the list selection intact.
-- Implement the eight named styles from ADR 0002, defaulting to Positron. Configure GoodPaddle's own Stadia domain access and display the attribution for the active style. After each style load, restore the venue overlay and selection. Use distinct symbols as well as text for location precision, and check their visibility on light, dark and terrain backgrounds.
+- Implement the eight named styles from ADR 0002, defaulting to OpenStreetMap. Configure GoodPaddle's own Stadia domain access and display the attribution for the active style. After each style load, restore the venue overlay and selection. Use distinct symbols as well as text for location precision, and check their visibility on light, dark and terrain backgrounds.
 - Group occurrences by the reviewed location ID. Selecting a venue opens its rounds, statuses and source links. Encode the selected waterway and venue in the URL, support reload and browser back, and recover from unknown IDs by showing available races.
 - Extend browser tests for style switching, a copied venue URL, keyboard operation and tile failure. Use local style fixtures for repeatable tests. On the deploy preview, check all eight actual styles for rendering, attribution and selection retention. Verify the calendar page loads no map assets.
 

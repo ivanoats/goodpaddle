@@ -1,7 +1,7 @@
 {
-  "name": "Boston Harbor Marina",
+  "name": "Boston Harbor beach on the marina side of the ramp",
   "waterways": ["Budd Inlet", "Dana Passage"],
-  "point": [-122.90528, 47.13988],
-  "source": "https://apps.ecology.wa.gov/separ/Main/SEPA/Record.aspx?SEPANumber=202301467",
+  "point": [-122.9049929, 47.1399319],
+  "source": "https://www.openstreetmap.org/way/1204171713",
   "checked": "2026-12-06"
 }

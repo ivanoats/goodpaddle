@@ -6,7 +6,7 @@
     "url": "https://pnworca.org/"
   },
   "locality": "Portland, OR",
-  "venue": "Venue not announced",
+  "venue": "Oaks Park Community Boathouse (2026 venue — unconfirmed for 2027)",
   "timeZone": "America/Los_Angeles",
   "start": "2027-03-13",
   "dateIsWeekend": true,
@@ -31,5 +31,10 @@
       "checked": "2026-12-05",
       "facts": ["sup", "surfski", "oc1", "oc2"]
     }
-  ]
+  ],
+  "venueId": "oaks-park-boathouse",
+  "priorVenue": {
+    "edition": "2026",
+    "source": "https://pnworca.org/wp-content/uploads/2019/01/Kai-PDX-winter-series-2026-flyer.pdf"
+  }
 }
