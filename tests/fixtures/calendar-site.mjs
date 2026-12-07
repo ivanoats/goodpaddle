@@ -116,55 +116,60 @@ async function populateMapLabels(dir) {
   const base = JSON.parse(
     await readFile(new URL('./races/example.json', import.meta.url), 'utf8'),
   );
-  for (const [id, name, point] of [
+  const venues = [
     ['editor-launch', 'East ramp', [-122.42, 48.72]],
     ['editor-venue', 'West park', [-122.62, 48.75]],
     ['prior-venue', 'South beach', [-122.54, 48.58]],
-  ]) {
-    const source = 'https://example.org/location/' + id;
-    const race = {
-      ...base,
-      name: name + ' race',
-      venue: name,
-      venueId: id,
-      aliases: [],
-      sources: [...base.sources],
-    };
-    if (id === 'prior-venue') {
-      race.priorVenue = {
-        edition: '2026',
-        source: 'https://example.org/races/2026/south-beach',
+  ];
+  await Promise.all(
+    venues.flatMap(([id, name, point]) => {
+      const source = 'https://example.org/location/' + id;
+      const race = {
+        ...base,
+        name: name + ' race',
+        venue: name,
+        venueId: id,
+        aliases: [],
+        sources: [...base.sources],
       };
-    } else {
-      const facts = ['place'];
-      if (id === 'editor-launch') {
-        facts.push('launch');
-        race.confirmedLaunch = { venueId: id, source };
+      if (id === 'prior-venue') {
+        race.priorVenue = {
+          edition: '2026',
+          source: 'https://example.org/races/2026/south-beach',
+        };
+      } else {
+        const facts = ['place'];
+        if (id === 'editor-launch') {
+          facts.push('launch');
+          race.confirmedLaunch = { venueId: id, source };
+        }
+        race.sources.push({
+          role: 'editor',
+          edition: base.edition,
+          checked: base.verified,
+          url: source,
+          description: 'Editor verified ' + name + ' for 2027.',
+          facts,
+        });
       }
-      race.sources.push({
-        role: 'editor',
-        edition: base.edition,
-        checked: base.verified,
-        url: source,
-        description: 'Editor verified ' + name + ' for 2027.',
-        facts,
-      });
-    }
-    await writeFile(
-      join(dir, 'src/content/venues', id + '.json'),
-      JSON.stringify({
-        name,
-        point,
-        source,
-        waterways: ['Fixture Sound'],
-        checked: base.verified,
-      }),
-    );
-    await writeFile(
-      join(dir, 'src/content/races', id + '.json'),
-      JSON.stringify(race),
-    );
-  }
+      return [
+        writeFile(
+          join(dir, 'src/content/venues', id + '.json'),
+          JSON.stringify({
+            name,
+            point,
+            source,
+            waterways: ['Fixture Sound'],
+            checked: base.verified,
+          }),
+        ),
+        writeFile(
+          join(dir, 'src/content/races', id + '.json'),
+          JSON.stringify(race),
+        ),
+      ];
+    }),
+  );
 }
 
 // Playwright serves only this temporary site's output on its fixture port.
