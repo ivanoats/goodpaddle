@@ -1,0 +1,44 @@
+{
+  "name": "Ballard Elks New Year’s Race",
+  "edition": "2027",
+  "organizer": {
+    "name": "Ballard Elks Paddling Club",
+    "url": "https://ballardelks.org/membership/ballard-elks-paddling-club-bepc/"
+  },
+  "locality": "Seattle, WA",
+  "venue": "Ballard Elks Beach, 6411 Seaview Avenue NW",
+  "venueId": "ballard-elks-beach",
+  "confirmedLaunch": {
+    "venueId": "ballard-elks-beach",
+    "source": "https://ballardelks.org/about-the-ballard-elks/contact-the-ballard-elks/"
+  },
+  "launch": "Elks Beach",
+  "waterways": ["Shilshole Bay"],
+  "timeZone": "America/Los_Angeles",
+  "start": "2027-01-02",
+  "status": "scheduled",
+  "entryNotes": [
+    "SUPs are welcome. Start time, course and registration details are TBD."
+  ],
+  "editorialState": "approved",
+  "discovered": "2026-12-06",
+  "verified": "2026-12-06",
+  "sources": [
+    {
+      "url": "https://www.localgymsandfitness.com/US/Seattle/186578668668395/Ballard-Elks-Paddling-Club",
+      "description": "Ballard Elks Paddling Club’s November meeting recap announces the January 2 race.",
+      "role": "organizer",
+      "edition": "2027",
+      "checked": "2026-12-06",
+      "facts": ["race", "date"]
+    },
+    {
+      "url": "https://ballardelks.org/about-the-ballard-elks/contact-the-ballard-elks/",
+      "description": "GoodPaddle editor Ivan Storck confirmed the Elks Beach launch and SUP eligibility for this race. The lodge lists the street address and beach access.",
+      "role": "editor",
+      "edition": "2027",
+      "checked": "2026-12-06",
+      "facts": ["place", "launch", "sup"]
+    }
+  ]
+}
