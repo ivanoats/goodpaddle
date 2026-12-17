@@ -1,0 +1,42 @@
+{
+  "edition": "2027",
+  "timeZone": "America/Los_Angeles",
+  "status": "scheduled",
+  "editorialState": "approved",
+  "verified": "2026-12-16",
+  "name": "Nch’i-Wanna Challenge",
+  "organizer": {
+    "name": "Ocean Flight",
+    "url": "https://oceanflight.com/pages/race-schedule"
+  },
+  "locality": "Stevenson, WA",
+  "venue": "Columbia River Gorge; specific venue not announced",
+  "start": "2027-06-20",
+  "discovered": "2026-12-01",
+  "entryNotes": [
+    "Organizer schedule lists approximately 6 miles; SUP-specific course and registration details are not yet confirmed."
+  ],
+  "sources": [
+    {
+      "url": "https://oceanflight.com/pages/race-schedule",
+      "role": "organizer",
+      "edition": "2027",
+      "checked": "2026-12-16",
+      "facts": [
+        "race",
+        "date",
+        "place",
+        "courses"
+      ]
+    },
+    {
+      "description": "GoodPaddle editor confirmed this event is SUP-friendly on December 16, 2026.",
+      "role": "editor",
+      "edition": "2027",
+      "checked": "2026-12-16",
+      "facts": [
+        "sup"
+      ]
+    }
+  ]
+}
