@@ -1,0 +1,69 @@
+{
+  "edition": "2027",
+  "timeZone": "America/Los_Angeles",
+  "status": "scheduled",
+  "editorialState": "approved",
+  "verified": "2026-12-16",
+  "name": "Gorge Ultra Distance",
+  "organizer": {
+    "name": "Gorge Ultra Distance",
+    "url": "https://runsignup.com/Race/WA/Stevenson/GorgeUltraDistance"
+  },
+  "locality": "Home Valley, WA",
+  "venue": "Home Valley Park",
+  "start": "2027-07-11",
+  "startTime": "11:30",
+  "discovered": "2026-11-28",
+  "divisions": [
+    {
+      "name": "Short SUP course",
+      "distances": [
+        {
+          "value": 7,
+          "unit": "mi"
+        }
+      ]
+    },
+    {
+      "name": "Long SUP course (registration listing; distance pending clarification)",
+      "distances": [
+        {
+          "value": 17,
+          "unit": "mi"
+        }
+      ]
+    }
+  ],
+  "registration": {
+    "url": "https://runsignup.com/Race/WA/Stevenson/GorgeUltraDistance",
+    "closes": "2027-07-11"
+  },
+  "entryNotes": [
+    "Registration closes at 9 AM Pacific. The registration listing gives 17 miles for the long course, while the description gives 15 miles; confirm with the organizer. The descriptive schedule retains an inconsistent date; the 2027 registration listing specifies July 11. Proposed long-course finish is Hood River, OR."
+  ],
+  "sources": [
+    {
+      "url": "https://runsignup.com/Race/WA/Stevenson/GorgeUltraDistance",
+      "role": "registration",
+      "edition": "2027",
+      "checked": "2026-12-16",
+      "facts": [
+        "race",
+        "date",
+        "place",
+        "sup",
+        "courses",
+        "entry"
+      ]
+    },
+    {
+      "description": "GoodPaddle editor confirmed this event is SUP-friendly on December 16, 2026.",
+      "role": "editor",
+      "edition": "2027",
+      "checked": "2026-12-16",
+      "facts": [
+        "sup"
+      ]
+    }
+  ]
+}
