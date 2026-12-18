@@ -1,0 +1,53 @@
+{
+  "edition": "2027",
+  "timeZone": "America/Los_Angeles",
+  "status": "scheduled",
+  "editorialState": "approved",
+  "verified": "2026-12-17",
+  "name": "da Grind",
+  "organizer": {
+    "name": "Seattle Outrigger Canoe Club",
+    "url": "https://www.seattleoutrigger.com/dagrind"
+  },
+  "locality": "Seattle, WA",
+  "venue": "Alki Beach Boathouse",
+  "start": "2027-07-31",
+  "discovered": "2026-12-16",
+  "entryNotes": [
+    "PNWORCA lists July 31, 2027. The host’s 2026 race included a four-mile SUP-eligible short course; 2027 distances and registration dates are not yet announced."
+  ],
+  "sources": [
+    {
+      "url": "https://pnworca.org/events/",
+      "role": "organizer",
+      "edition": "2027",
+      "checked": "2026-12-17",
+      "facts": [
+        "race",
+        "date",
+        "place"
+      ]
+    },
+    {
+      "url": "https://www.seattleoutrigger.com/dagrind",
+      "role": "host",
+      "edition": "2026",
+      "checked": "2026-12-17",
+      "facts": [
+        "race",
+        "place",
+        "sup",
+        "courses"
+      ]
+    },
+    {
+      "description": "GoodPaddle editor confirmed SUP eligibility on December 16, 2026.",
+      "role": "editor",
+      "edition": "2027",
+      "checked": "2026-12-16",
+      "facts": [
+        "sup"
+      ]
+    }
+  ]
+}
