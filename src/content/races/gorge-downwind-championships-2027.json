@@ -1,0 +1,47 @@
+{
+  "edition": "2027",
+  "timeZone": "America/Los_Angeles",
+  "status": "scheduled",
+  "editorialState": "approved",
+  "verified": "2026-12-17",
+  "name": "Gorge Downwind Championships",
+  "organizer": {
+    "name": "Gorge Downwind Championships",
+    "url": "https://www.gorgedownwindchamps.com/"
+  },
+  "locality": "Stevenson, WA",
+  "venue": "Skamania County Fairgrounds (festival headquarters)",
+  "start": "2027-07-12",
+  "end": "2027-07-17",
+  "discovered": "2026-11-28",
+  "registration": {
+    "url": "https://www.gorgedownwindchamps.com/registration",
+    "opens": "2027-01-10"
+  },
+  "entryNotes": [
+    "Festival runs July 12–17; race window is July 15–17, depending on wind. Final race course and SUP distance are not announced. Registration opens at 5 PM Pacific."
+  ],
+  "sources": [
+    {
+      "url": "https://www.gorgedownwindchamps.com/registration",
+      "role": "organizer",
+      "edition": "2027",
+      "checked": "2026-12-17",
+      "facts": [
+        "race",
+        "date",
+        "place",
+        "entry"
+      ]
+    },
+    {
+      "description": "GoodPaddle editor confirmed SUP eligibility on December 16, 2026.",
+      "role": "editor",
+      "edition": "2027",
+      "checked": "2026-12-16",
+      "facts": [
+        "sup"
+      ]
+    }
+  ]
+}
