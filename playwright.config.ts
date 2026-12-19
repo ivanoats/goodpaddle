@@ -14,7 +14,18 @@ export default defineConfig({
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     ...(process.env.CROSS_BROWSER
       ? [
-          { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+          {
+            name: 'firefox',
+            use: {
+              ...devices['Desktop Firefox'],
+              // Use the virtual display in Linux CI for software WebGL2.
+              headless: !process.env.CI || process.platform !== 'linux',
+              launchOptions: {
+                // Firefox blocks WebGL2 by default on GPU-less CI runners.
+                firefoxUserPrefs: { 'webgl.force-enabled': true },
+              },
+            },
+          },
           { name: 'webkit', use: { ...devices['Desktop Safari'] } },
         ]
       : []),
