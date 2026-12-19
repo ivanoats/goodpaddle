@@ -7,8 +7,8 @@ updates:
     groups:
       vitest:
         patterns:
-          - "vitest"
-          - "@vitest/coverage-v8"
+          - 'vitest'
+          - '@vitest/coverage-v8'
   - package-ecosystem: github-actions
     directory: /
     schedule:
