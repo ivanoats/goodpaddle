@@ -52,7 +52,7 @@
     "astro": "7.4.13",
     "cheerio": "1.2.0",
     "eslint": "10.16.0",
-    "globals": "17.13.0",
+    "globals": "17.15.0",
     "ical.js": "2.2.1",
     "prettier": "3.10.1",
     "prettier-plugin-astro": "1.1.2",
