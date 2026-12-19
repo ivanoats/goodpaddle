@@ -71,6 +71,32 @@ test('unavailable tiles leave the calendar and location evidence accessible', as
     page.getByRole('link', { name: 'Organizer instructions' }),
   ).toHaveAttribute('href', /example.org/);
 });
+test('no WebGL leaves the race list and location evidence usable', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = new Proxy(getContext, {
+      apply(target, canvas, args) {
+        if (['webgl', 'webgl2', 'experimental-webgl'].includes(args[0]))
+          return null;
+        return Reflect.apply(target, canvas, args);
+      },
+    });
+  });
+  await page.goto('/races/map/?venue=unknown');
+  await expect(page.locator('#map-status')).toContainText(
+    'The interactive map is unavailable',
+  );
+  await expect(page.getByLabel('Basemap')).toBeDisabled();
+  await expect(page.locator('#race-list li:visible')).toHaveCount(6);
+  await page.getByLabel('Waterway').selectOption('Fixture Bay');
+  await expect(page.locator('#race-list li:visible')).toHaveCount(2);
+  await expect(
+    page.getByRole('link', { name: 'Organizer instructions' }),
+  ).toHaveAttribute('href', /example.org/);
+});
+
 test('returning from a waterway without pins clears the empty-map notice', async ({
   page,
 }) => {
