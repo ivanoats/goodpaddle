@@ -8,13 +8,13 @@
   "locality": "Stevenson, WA",
   "venue": "Columbia River Gorge (launch not announced)",
   "timeZone": "America/Los_Angeles",
-  "start": "2027-06-18",
+  "start": "2027-06-20",
   "status": "scheduled",
   "entryNotes": [
-    "SUP eligibility confirmed by the GoodPaddle editor.",
-    "Date requires reconciliation: the editor and Three Oceans list June 18, while Ocean Flight’s schedule lists June 20. Exact launch, start time, SUP course and registration are not yet confirmed."
+    "SUP eligibility and June 20 date confirmed by the GoodPaddle editor and the date matches Ocean Flight’s 2027 schedule.",
+    "Exact launch, start time, SUP course and registration are not yet confirmed."
   ],
-  "editorialState": "pending",
+  "editorialState": "approved",
   "discovered": "2026-12-18",
   "verified": "2026-12-18",
   "sources": [
@@ -24,7 +24,7 @@
       "edition": "2027",
       "checked": "2026-12-18",
       "facts": ["race", "date", "place", "courses"],
-      "description": "Ocean Flight identifies itself as organizer and lists Stevenson, approximately 6 mi, and June 20, 2027, conflicting with the editor-confirmed June 18."
+      "description": "Ocean Flight identifies itself as organizer and lists June 20, 2027, Stevenson and an approximate 6 mi course."
     },
     {
       "url": "https://threeoceans.co/pages/where-to-find-us",
@@ -32,7 +32,7 @@
       "edition": "2027",
       "checked": "2026-12-18",
       "facts": ["race", "date", "place"],
-      "description": "Three Oceans lists June 18, 2027 in Stevenson."
+      "description": "Three Oceans listed June 18, 2027 in Stevenson; superseded for calendar purposes by the organizer's schedule and the editor's correction."
     },
     {
       "url": "https://paddleguru.com/races/NCHIWANAChallenge",
@@ -43,7 +43,7 @@
       "description": "2026 registration described a Columbia River Gorge downwind race for SUP and other craft; it does not establish 2027 entry or launch details."
     },
     {
-      "description": "GoodPaddle editor Ivan Storck confirmed SUP eligibility and June 18, 2027 and requested inclusion. Organizer date conflict remains unresolved.",
+      "description": "GoodPaddle editor Ivan Storck confirmed SUP eligibility and corrected the date to June 20, 2027, agreeing with the organizer's calendar.",
       "role": "editor",
       "edition": "2027",
       "checked": "2026-12-18",
