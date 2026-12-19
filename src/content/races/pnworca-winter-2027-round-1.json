@@ -1,22 +1,39 @@
 {
-  "name": "PNWORCA Winter Series #1: Wasabi",
+  "name": "PNWORCA Winter Series #1: Wasabi Bridge to Bridge",
   "edition": "2027",
   "organizer": {
-    "name": "PNWORCA",
-    "url": "https://pnworca.org/"
+    "name": "Wasabi Paddling Club",
+    "url": "https://paddleguru.com/races/PNWORCAWinterSeriesRace1WasabiBridgeToBridge2027"
   },
   "locality": "Portland, OR",
-  "venue": "Fred’s Marina (2026 venue — unconfirmed for 2027)",
+  "venue": "Fred’s Marina, 12800 NW Marina Way",
   "timeZone": "America/Los_Angeles",
   "start": "2027-01-02",
-  "dateIsWeekend": true,
   "status": "scheduled",
   "seriesId": "pnworca-winter-series",
   "round": "1",
   "editorialState": "approved",
   "discovered": "2026-12-05",
-  "verified": "2026-12-05",
+  "verified": "2026-12-19",
   "sources": [
+    {
+      "url": "https://paddleguru.com/races/PNWORCAWinterSeriesRace1WasabiBridgeToBridge2027",
+      "role": "registration",
+      "edition": "2027",
+      "checked": "2026-12-19",
+      "facts": [
+        "race",
+        "date",
+        "place",
+        "launch",
+        "sup",
+        "surfski",
+        "oc1",
+        "oc2",
+        "courses",
+        "entry"
+      ]
+    },
     {
       "description": "PNWORCA 2027 Race Calendar graphic posted on Facebook by a longstanding club race organizer; supplied by GoodPaddle editor on December 5, 2026.",
       "role": "organizer",
@@ -33,8 +50,40 @@
     }
   ],
   "venueId": "freds-marina",
-  "priorVenue": {
-    "edition": "2026",
-    "source": "https://pnworca.org/events/winter-series-race-1-hosted-by-wasabi/"
-  }
+  "revision": 1,
+  "waterways": ["Multnomah Channel", "Willamette River"],
+  "confirmedLaunch": {
+    "venueId": "freds-marina",
+    "source": "https://paddleguru.com/races/PNWORCAWinterSeriesRace1WasabiBridgeToBridge2027"
+  },
+  "divisions": [
+    {
+      "name": "Short course",
+      "distances": [
+        {
+          "value": 4,
+          "unit": "mi"
+        }
+      ]
+    },
+    {
+      "name": "Long course",
+      "distances": [
+        {
+          "value": 8,
+          "unit": "mi"
+        }
+      ]
+    }
+  ],
+  "registration": {
+    "url": "https://paddleguru.com/races/PNWORCAWinterSeriesRace1WasabiBridgeToBridge2027",
+    "opens": "2026-12-17",
+    "closes": "2027-01-02"
+  },
+  "entryNotes": [
+    "Register by 8 a.m. Pacific on race day. The $40 fee includes parking and card fees. Each paddler must register, sign the waiver and check in at the marina.",
+    "Wasabi welcomes SUP, surfski, OC1, OC2, OC3 and V1. Bring a Coast Guard-approved PFD (Type I, II, III or V), a whistle and an Oregon Waterway Access Permit.",
+    "The long course turns just past St. Johns Bridge, then past Wapato Bridge before returning to the marina. The short course turns well before St. Johns Bridge."
+  ]
 }
