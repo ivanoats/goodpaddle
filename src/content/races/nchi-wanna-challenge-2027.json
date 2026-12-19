@@ -23,12 +23,7 @@
       "role": "organizer",
       "edition": "2027",
       "checked": "2026-12-18",
-      "facts": [
-        "race",
-        "date",
-        "place",
-        "courses"
-      ],
+      "facts": ["race", "date", "place", "courses"],
       "description": "Ocean Flight identifies itself as organizer and lists Stevenson, approximately 6 mi, and June 20, 2027, conflicting with the editor-confirmed June 18."
     },
     {
@@ -36,11 +31,7 @@
       "role": "listing",
       "edition": "2027",
       "checked": "2026-12-18",
-      "facts": [
-        "race",
-        "date",
-        "place"
-      ],
+      "facts": ["race", "date", "place"],
       "description": "Three Oceans lists June 18, 2027 in Stevenson."
     },
     {
@@ -48,13 +39,7 @@
       "role": "registration",
       "edition": "2026",
       "checked": "2026-12-18",
-      "facts": [
-        "race",
-        "place",
-        "sup",
-        "surfski",
-        "courses"
-      ],
+      "facts": ["race", "place", "sup", "surfski", "courses"],
       "description": "2026 registration described a Columbia River Gorge downwind race for SUP and other craft; it does not establish 2027 entry or launch details."
     },
     {
@@ -62,11 +47,7 @@
       "role": "editor",
       "edition": "2027",
       "checked": "2026-12-18",
-      "facts": [
-        "race",
-        "date",
-        "sup"
-      ]
+      "facts": ["race", "date", "sup"]
     }
   ]
 }
