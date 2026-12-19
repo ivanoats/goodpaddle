@@ -23,11 +23,7 @@
       "role": "listing",
       "edition": "2027",
       "checked": "2026-12-18",
-      "facts": [
-        "race",
-        "date",
-        "place"
-      ],
+      "facts": ["race", "date", "place"],
       "description": "Jericho Paddling’s 2027 calendar lists July 31 in Seattle; it cautions that dates may change."
     },
     {
@@ -35,12 +31,7 @@
       "role": "organizer",
       "edition": "2026",
       "checked": "2026-12-18",
-      "facts": [
-        "race",
-        "place",
-        "sup",
-        "courses"
-      ],
+      "facts": ["race", "place", "sup", "courses"],
       "description": "Organizer’s 2026 race page identifies Alki Beach and SUP participation; not a 2027 registration page."
     },
     {
@@ -48,12 +39,7 @@
       "role": "editor",
       "edition": "2027",
       "checked": "2026-12-18",
-      "facts": [
-        "race",
-        "date",
-        "place",
-        "sup"
-      ]
+      "facts": ["race", "date", "place", "sup"]
     }
   ]
 }
