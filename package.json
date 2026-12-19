@@ -48,7 +48,7 @@
     "@pandacss/preset-panda": "2.1.2",
     "@playwright/test": "1.65.2",
     "@sustainablewebsites/verdant-design": "0.1.1",
-    "@vitest/coverage-v8": "5.1.1",
+    "@vitest/coverage-v8": "5.1.2",
     "astro": "7.4.13",
     "cheerio": "1.2.0",
     "eslint": "10.16.0",
@@ -59,7 +59,7 @@
     "sharp": "0.35.6",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   },
   "type": "module",
   "engines": {
