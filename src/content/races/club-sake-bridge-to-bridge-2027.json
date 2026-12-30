@@ -6,14 +6,16 @@
     "url": "https://www.clubsake.com/events/382849"
   },
   "locality": "Seattle, WA",
-  "venue": "Lake Washington",
+  "venue": "Leschi South Sailboat Moorage, 150 Lakeside Ave S",
   "waterways": ["Lake Washington"],
   "timeZone": "America/Los_Angeles",
   "start": "2027-01-02",
   "status": "scheduled",
   "entryNotes": [
-    "Open to human-powered craft. Check Club Sake’s event page for the start time, launch and registration.",
-    "The 2026 race was 7.2 miles from Leschi Marina, passing under I-90 and then SR 520. The 2027 course may differ."
+    "Schedule: novice start and captains meeting at 8:30 a.m., marshalling at 8:45, race start at 9 and approximate finish at 10:30.",
+    "All human-powered craft are welcome. Bring your own or use SAKE equipment. Choose the ticket for your craft when you register.",
+    "Paddlers from other clubs should register as a visitor first and list their club. SAKE members should log in to see member tickets.",
+    "A potluck follows at Lakewood Seward Park Community Clubhouse."
   ],
   "editorialState": "approved",
   "discovered": "2026-12-30",
@@ -21,7 +23,7 @@
   "sources": [
     {
       "url": "https://www.clubsake.com/events/382849",
-      "description": "GoodPaddle editor Ivan Storck supplied Club Sake’s event page and confirmed the date, Lake Washington location and eligibility for human-powered craft.",
+      "description": "Club Sake’s 2027 event details, supplied by GoodPaddle editor Ivan Storck on December 30, 2026.",
       "role": "editor",
       "edition": "2027",
       "checked": "2026-12-30",
@@ -29,20 +31,31 @@
         "race",
         "date",
         "place",
+        "launch",
+        "courses",
+        "entry",
         "sup",
         "kayak",
         "surfski",
         "oc1",
         "oc2"
       ]
-    },
-    {
-      "url": "https://runsignup.com/Race/WA/Seattle/ClubSakeBridgeToBridge",
-      "description": "Registration page for the January 3, 2026 race.",
-      "role": "registration",
-      "edition": "2026",
-      "checked": "2026-12-30",
-      "facts": ["race", "date", "place", "courses"]
     }
-  ]
+  ],
+  "startTime": "09:00",
+  "divisions": [
+    {
+      "name": "I-90 and SR 520 bridges",
+      "distances": [
+        {
+          "value": 7,
+          "minimum": true,
+          "unit": "mi"
+        }
+      ]
+    }
+  ],
+  "registration": {
+    "url": "https://www.clubsake.com/events/382849"
+  }
 }
