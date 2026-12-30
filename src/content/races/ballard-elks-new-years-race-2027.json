@@ -16,13 +16,12 @@
   "waterways": ["Shilshole Bay"],
   "timeZone": "America/Los_Angeles",
   "start": "2027-01-02",
-  "status": "scheduled",
-  "entryNotes": [
-    "SUPs are welcome. Start time, course and registration details are TBD."
-  ],
+  "revision": 1,
+  "status": "cancelled",
+  "changeNote": "This race is cancelled. Club Sake’s Bridge to Bridge on Lake Washington is the same day.",
   "editorialState": "approved",
   "discovered": "2026-12-06",
-  "verified": "2026-12-06",
+  "verified": "2026-12-30",
   "sources": [
     {
       "url": "https://www.localgymsandfitness.com/US/Seattle/186578668668395/Ballard-Elks-Paddling-Club",
@@ -39,6 +38,13 @@
       "edition": "2027",
       "checked": "2026-12-06",
       "facts": ["place", "launch", "sup"]
+    },
+    {
+      "description": "GoodPaddle editor Ivan Storck reported the cancellation on December 30, 2026.",
+      "role": "editor",
+      "edition": "2027",
+      "checked": "2026-12-30",
+      "facts": ["change"]
     }
   ]
 }

@@ -72,6 +72,28 @@ describe('publication contract', () => {
       false,
     ),
   );
+  it('accepts a cancellation from an editor only with documented provenance', () => {
+    const cancelled = (description?: string) =>
+      raceSchema.safeParse({
+        ...sample,
+        status: 'cancelled',
+        changeNote: 'Called off',
+        sources: [
+          {
+            ...sample.sources[0],
+            facts: ['race', 'date', 'place', 'sup', 'courses', 'entry'],
+          },
+          {
+            ...sample.sources[0],
+            role: 'editor',
+            description,
+            facts: ['change'],
+          },
+        ],
+      }).success;
+    expect(cancelled('Editor confirmed the cancellation.')).toBe(true);
+    expect(cancelled()).toBe(false);
+  });
   it('keeps the same occurrence through postponement, rescheduling and cancellation', () => {
     for (const updates of [
       { start: undefined, status: 'postponed' },

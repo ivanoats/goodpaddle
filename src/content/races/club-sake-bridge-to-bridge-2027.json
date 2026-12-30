@@ -1,0 +1,48 @@
+{
+  "name": "Club Sake Bridge to Bridge",
+  "edition": "2027",
+  "organizer": {
+    "name": "Seattle SAKE Paddling Club",
+    "url": "https://www.clubsake.com/events/382849"
+  },
+  "locality": "Seattle, WA",
+  "venue": "Lake Washington",
+  "waterways": ["Lake Washington"],
+  "timeZone": "America/Los_Angeles",
+  "start": "2027-01-02",
+  "status": "scheduled",
+  "entryNotes": [
+    "Open to human-powered craft. Check Club Sake’s event page for the start time, launch and registration.",
+    "The 2026 race was 7.2 miles from Leschi Marina, passing under I-90 and then SR 520. The 2027 course may differ."
+  ],
+  "editorialState": "approved",
+  "discovered": "2026-12-30",
+  "verified": "2026-12-30",
+  "sources": [
+    {
+      "url": "https://www.clubsake.com/events/382849",
+      "description": "GoodPaddle editor Ivan Storck supplied Club Sake’s event page and confirmed the date, Lake Washington location and eligibility for human-powered craft.",
+      "role": "editor",
+      "edition": "2027",
+      "checked": "2026-12-30",
+      "facts": [
+        "race",
+        "date",
+        "place",
+        "sup",
+        "kayak",
+        "surfski",
+        "oc1",
+        "oc2"
+      ]
+    },
+    {
+      "url": "https://runsignup.com/Race/WA/Seattle/ClubSakeBridgeToBridge",
+      "description": "Registration page for the January 3, 2026 race.",
+      "role": "registration",
+      "edition": "2026",
+      "checked": "2026-12-30",
+      "facts": ["race", "date", "place", "courses"]
+    }
+  ]
+}
