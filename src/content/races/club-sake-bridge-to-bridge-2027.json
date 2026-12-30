@@ -1,0 +1,66 @@
+{
+  "name": "Club Sake Bridge to Bridge",
+  "edition": "2027",
+  "organizer": {
+    "name": "Seattle SAKE Paddling Club",
+    "url": "https://www.clubsake.com/events/382849"
+  },
+  "locality": "Seattle, WA",
+  "venue": "Leschi South Sailboat Moorage, 150 Lakeside Ave S",
+  "venueId": "leschi-south-moorage",
+  "confirmedLaunch": {
+    "venueId": "leschi-south-moorage",
+    "source": "https://www.clubsake.com/events/382849"
+  },
+  "waterways": ["Lake Washington"],
+  "timeZone": "America/Los_Angeles",
+  "start": "2027-01-02",
+  "status": "scheduled",
+  "entryNotes": [
+    "Schedule: novice start and captains meeting at 8:30 a.m., marshalling at 8:45, race start at 9 and approximate finish at 10:30.",
+    "All human-powered craft are welcome. Bring your own or use SAKE equipment. Choose the ticket for your craft when you register.",
+    "Paddlers from other clubs should register as a visitor first and list their club. SAKE members should log in to see member tickets.",
+    "A potluck follows at Lakewood Seward Park Community Clubhouse."
+  ],
+  "editorialState": "approved",
+  "discovered": "2026-12-30",
+  "verified": "2026-12-30",
+  "sources": [
+    {
+      "url": "https://www.clubsake.com/events/382849",
+      "description": "Club Sake’s 2027 event details and the launch’s map location, supplied by GoodPaddle editor Ivan Storck on December 30, 2026.",
+      "role": "editor",
+      "edition": "2027",
+      "checked": "2026-12-30",
+      "facts": [
+        "race",
+        "date",
+        "place",
+        "launch",
+        "courses",
+        "entry",
+        "sup",
+        "kayak",
+        "surfski",
+        "oc1",
+        "oc2"
+      ]
+    }
+  ],
+  "startTime": "09:00",
+  "divisions": [
+    {
+      "name": "I-90 and SR 520 bridges",
+      "distances": [
+        {
+          "value": 7,
+          "minimum": true,
+          "unit": "mi"
+        }
+      ]
+    }
+  ],
+  "registration": {
+    "url": "https://www.clubsake.com/events/382849"
+  }
+}

@@ -178,10 +178,14 @@ export const raceSchema = z
       r.status === 'cancelled' &&
       !authoritative.some(
         (s) =>
-          ['organizer', 'host'].includes(s.role) && s.facts.includes('change'),
+          (['organizer', 'host'].includes(s.role) ||
+            (s.role === 'editor' && Boolean(s.description))) &&
+          s.facts.includes('change'),
       )
     )
-      issue('Cancellation requires an organizer notice');
+      issue(
+        'Cancellation requires an organizer notice or documented editor confirmation',
+      );
   });
 export type Race = z.infer<typeof raceSchema>;
 export interface Occurrence {
